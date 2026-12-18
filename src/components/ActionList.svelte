@@ -122,21 +122,20 @@
 	<span id="action-list-hint" class="sr-only">{$t("action_list.hint")}</span>
 	<div bind:this={library} class="grow overflow-auto select-none">
 		{#each filteredCategories as [name, { icon, actions }] (name)}
+			{@const owner = actions[0].plugin}
+			{@const plugin = categories[name].actions.every((action) => action.plugin === owner) && plugins.find((entry) => entry.id === owner)}
+			{@const artwork = plugin?.icon || icon}
 			<details open>
 				<summary class="cursor-pointer">
 					<span class="arrow"><CaretDown size="13" weight="bold" /></span>
-					{#if icon || (actions[0] && plugins.find((x) => x.id == actions[0].plugin) && categories[name].actions.every((x) => x.plugin == actions[0].plugin))}
+					{#if artwork}
 						<img
-							src={icon
-								? !icon.startsWith("opendeck/")
-									? getWebserverUrl(icon)
-									: icon.replace("opendeck", "")
-								: getWebserverUrl(plugins.find((x) => x.id == actions[0].plugin).icon)}
-							alt={name}
-							class="grayscale object-contain size-6"
+							src={artwork.startsWith("opendeck/") ? artwork.replace("opendeck", "") : getWebserverUrl(artwork)}
+							alt=""
+							class="object-contain size-6 rounded-sm"
 						/>
 					{:else}
-						<SquaresFour size="23" />
+						<SquaresFour size="23" color="#78b6ff" weight="fill" />
 					{/if}
 					<span>{name}</span>
 				</summary>
