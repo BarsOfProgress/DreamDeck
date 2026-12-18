@@ -195,9 +195,9 @@
 <div class="relative" style:transform={context && active ? undefined : `scale(${(112 / size) * scale})`}>
 	<canvas
 		bind:this={canvas}
-		class="relative border-3 border-neutral-700 rounded-3xl outline-none outline-offset-2 outline-blue-500"
+		class="relative border-3 border-neutral-700 rounded-3xl outline-none"
 		style={active && context ? undefined : `margin: ${-((size + 3 * 2 /* border */ - 132) /* desired outer size */ / 2)}px;`}
-		class:outline-solid={active && ((slot && $inspectedInstance == slot.context) || (context && $inspectedInstance == context))}
+		class:inspected={active && ((slot && $inspectedInstance == slot.context) || (context && $inspectedInstance == context))}
 		class:rounded-full!={context?.controller == "Encoder"}
 		class:infobar={context?.controller == "Infobar"}
 		class:rounded-lg!={context?.controller == "Infobar"}

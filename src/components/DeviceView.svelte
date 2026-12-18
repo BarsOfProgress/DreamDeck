@@ -261,18 +261,29 @@
 	.deck :global(canvas) {
 		width: calc(var(--pitch) * 0.83);
 		height: auto;
-		border: clamp(2px, 0.59cqw, 4px) solid #484848;
+		--face: #222;
+		--rim: linear-gradient(155deg, #777a7e, #494b4e 32%, #353639 70%, #232426);
+		border: clamp(2px, 0.59cqw, 4px) solid transparent;
 		border-radius: 20%;
-		background-color: #222;
+		background:
+			linear-gradient(var(--face), var(--face)) padding-box,
+			var(--rim) border-box;
+		box-shadow: 0 0 0 1px #171819, 0 2px 2px #0005;
+		outline: none;
 	}
 	.deck :global(canvas[draggable="true"]) {
 		width: calc(var(--pitch) * 0.79);
-		background-color: black;
+		--face: #090a0b;
+		--rim: linear-gradient(155deg, #a1a4a8, #5a5d62 28%, #393b40 65%, #25272b);
 	}
 	.deck :global(canvas.infobar) {
 		width: calc(var(--pitch) * 1.94);
 	}
 	.deck :global(canvas:hover) {
-		border-color: #686868;
+		--rim: linear-gradient(155deg, #b2b5b9, #73767a 35%, #494c51 80%);
+	}
+	.deck :global(canvas.inspected),
+	.deck :global(canvas:focus-visible) {
+		--rim: linear-gradient(155deg, #fafafa, #b9bcbf 35%, #818489 80%);
 	}
 </style>
