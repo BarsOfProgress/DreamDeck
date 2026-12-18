@@ -51,10 +51,10 @@
 </script>
 
 <button
-	class="px-3 py-1 text-sm text-neutral-300 bg-neutral-700 hover:bg-neutral-600 transition-colors border border-neutral-600 rounded-lg"
+	class="p-1 text-[#a0a0a0] hover:text-white" title={$t("settings.button")} aria-label={$t("settings.button")}
 	on:click={() => (showPopup = true)}
 >
-	{$t("settings.button")}
+	<Gear size="21" weight="light" />
 </button>
 
 <svelte:window

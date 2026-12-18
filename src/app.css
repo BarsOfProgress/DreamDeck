@@ -53,14 +53,14 @@ input[type="color"] {
 
 .select-device-wrapper select {
 	@apply appearance-none;
-	@apply font-semibold text-xl text-neutral-200;
+	@apply font-bold text-[16px] text-[#e5e5e5];
 	@apply cursor-pointer;
 }
 
 .select-device-wrapper::after {
 	@apply absolute right-0.5 top-[47.5%] -translate-y-1/2;
-	@apply w-2 h-2 rotate-45;
-	@apply border-r-2 border-b-2 border-neutral-100;
+	@apply w-1.5 h-1.5 rotate-45;
+	@apply border-r border-b border-neutral-400;
 	@apply pointer-events-none content-["_"];
 }
 
@@ -70,14 +70,14 @@ input[type="color"] {
 
 .select-profile-wrapper select {
 	@apply appearance-none;
-	@apply text-neutral-400;
+	@apply text-[13px] text-[#e5e5e5];
 	@apply cursor-pointer;
 }
 
 .select-profile-wrapper::after {
 	@apply absolute right-0.5 top-[47.5%] -translate-y-1/2;
 	@apply w-1.5 h-1.5 rotate-45;
-	@apply border-r-2 border-b-2 border-neutral-400;
+	@apply border-r border-b border-neutral-400;
 	@apply pointer-events-none content-["_"];
 }
 
@@ -164,4 +164,17 @@ input[type="color"] {
 }
 .plugin-readme .markdown-alert-caution > .markdown-alert-title {
 	color: #e5534b;
+}
+
+.select-device-wrapper,
+.select-profile-wrapper {
+	max-width: 100%;
+	line-height: 24px;
+}
+.select-device-wrapper select,
+.select-profile-wrapper select {
+	max-width: 100%;
+	padding-right: 16px;
+	text-overflow: ellipsis;
+	color-scheme: dark;
 }

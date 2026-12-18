@@ -25,10 +25,10 @@
 
 <svelte:window on:dragover={(event) => event.preventDefault()} on:drop={(event) => event.preventDefault()} />
 
-<div class="flex flex-row h-screen">
+<div class="flex flex-row h-screen bg-[#2c2c2c]">
 	<div class="flex flex-col grow min-w-0">
-		<nav class="flex flex-row justify-between items-center p-3" class:hidden={$inspectedParentAction}>
-			<div class="flex flex-col items-start space-y-1">
+		<nav class="flex flex-row justify-between items-start pt-[4.5vh] px-[7%] shrink-0" class:hidden={$inspectedParentAction}>
+			<div class="flex flex-col items-start min-w-0 ml-[3.5%]">
 				<DeviceSelector bind:devices bind:value={selectedDevice} bind:selectedProfiles bind:this={$deviceSelector} />
 				{#key selectedDevice}
 					{#if selectedDevice && devices[selectedDevice]}
@@ -37,10 +37,7 @@
 				{/key}
 			</div>
 
-			<div class="flex flex-row items-center space-x-2" class:mr-4={Object.keys(devices).length > 0}>
-				<PluginManager />
-				<SettingsView />
-			</div>
+			<SettingsView />
 		</nav>
 
 		{#if Object.keys(devices).length > 0 && selectedProfiles}
@@ -62,5 +59,5 @@
 		{/if}
 	</div>
 
-	<ActionList bind:this={$actionList} />
+	<ActionList bind:this={$actionList}><PluginManager /></ActionList>
 </div>

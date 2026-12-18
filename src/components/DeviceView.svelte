@@ -75,9 +75,6 @@
 		}
 	}
 
-	$: overflowsX = Math.max(device.columns, device.encoders, device.touchpoints) > 8;
-	$: overflowsY = device.rows + Math.min(device.encoders, 1) + Math.min(device.touchpoints, 1) > 4;
-
 	// Grid navigation: track focused cell and compute row lengths for arrow key movement.
 	let focusedRow = 0;
 	let focusedCol = 0;
@@ -89,7 +86,7 @@
 	];
 	$: encoderRowIndex = device.rows;
 	$: touchpointRowIndex = device.rows + (device.encoders > 0 ? 1 : 0);
-	$: keypadRowWidth = device.columns * 132;
+	$: columns = Math.max(1, device.columns, device.encoders, device.touchpoints + 2 * device.infobars);
 
 	function flatIndexFromRowCol(row: number, col: number): number {
 		let index = 0;
@@ -162,12 +159,10 @@
 {#key device}
 	<span id="grid-description" class="sr-only">{$t("device_view.grid_description")}</span>
 	<div
-		class="flex flex-col justify-center grow px-16 py-6 overflow-auto"
-		class:items-center={device.columns <= 9}
+		class="deck flex flex-col items-center justify-center grow min-h-0"
 		class:hidden={$inspectedParentAction || selectedDevice != device.id}
-		class:device-fade-x={overflowsX && !overflowsY}
-		class:device-fade-y={overflowsY && !overflowsX}
-		class:device-fade-xy={overflowsX && overflowsY}
+		style:--columns={columns}
+		style:--rows={Math.max(1, gridRowLengths.length)}
 		role="grid"
 		aria-label={device.name}
 		aria-describedby="grid-description"
@@ -197,7 +192,7 @@
 			{/each}
 		</div>
 
-		<div class="flex flex-row justify-between" role="row" style={`width: ${keypadRowWidth}px;`}>
+		<div class="flex flex-row justify-between" role="row" style="width: calc(var(--pitch) * var(--columns))">
 			{#each { length: device.encoders } as _, i}
 				<Key
 					context={{ device: device.id, profile: profile.id, controller: "Encoder", position: i }}
@@ -218,7 +213,7 @@
 				<!-- On the Stream Deck Neo, the infobar display sits physically between the two touchpoints. -->
 				{#if device.infobars > 0 && i === 1}
 					{#each { length: device.infobars } as _, j}
-						<div class="px-3.5 py-[3.5px]">
+						<div class="flex justify-center" style="width: calc(2 * var(--pitch))">
 							<Key
 								context={{ device: device.id, profile: profile.id, controller: "Infobar", position: j }}
 								bind:inslot={profile.infobars[j]}
@@ -251,16 +246,33 @@
 {/key}
 
 <style>
-	.device-fade-x {
-		mask-image: linear-gradient(to right, transparent, black 7.5rem, black calc(100% - 7.5rem), transparent);
+	.deck {
+		container-type: size;
 	}
-	.device-fade-y {
-		mask-image: linear-gradient(to bottom, transparent, black 7.5rem, black calc(100% - 7.5rem), transparent);
+	.deck > div {
+		--pitch: min(132px, 82.4cqw / var(--columns), 88cqh / var(--rows));
 	}
-	.device-fade-xy {
-		mask-image:
-			linear-gradient(to right, transparent, black 7.5rem, black calc(100% - 7.5rem), transparent),
-			linear-gradient(to bottom, transparent, black 7.5rem, black calc(100% - 7.5rem), transparent);
-		mask-composite: intersect;
+	.deck :global([role="row"] > div) {
+		width: var(--pitch);
+		height: var(--pitch);
+		display: grid;
+		place-items: center;
+	}
+	.deck :global(canvas) {
+		width: calc(var(--pitch) * 0.83);
+		height: auto;
+		border: clamp(2px, 0.59cqw, 4px) solid #484848;
+		border-radius: 20%;
+		background-color: #222;
+	}
+	.deck :global(canvas[draggable="true"]) {
+		width: calc(var(--pitch) * 0.79);
+		background-color: black;
+	}
+	.deck :global(canvas.infobar) {
+		width: calc(var(--pitch) * 1.94);
+	}
+	.deck :global(canvas:hover) {
+		border-color: #686868;
 	}
 </style>
