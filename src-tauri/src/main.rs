@@ -234,9 +234,12 @@ If you have already donated, thank you so much for your support!"#,
 			let quit = MenuItemBuilder::with_id("quit", "Quit").build(app)?;
 			let separator = PredefinedMenuItem::separator(app)?;
 			let menu = MenuBuilder::new(app).items(&[&label, &separator, &show, &hide, &separator, &restart, &quit]).build()?;
-			let _tray = TrayIconBuilder::with_id("opendeck")
+			#[cfg(target_os = "linux")]
+			gtk::glib::set_application_name(PRODUCT_NAME);
+			let _tray = TrayIconBuilder::with_id("DreamDeck")
 				.menu(&menu)
-				.icon(app.default_window_icon().unwrap().clone())
+				.icon(tauri::include_image!("icons/tray.png"))
+				.tooltip(PRODUCT_NAME)
 				.show_menu_on_left_click(false)
 				.on_tray_icon_event(move |icon, event| {
 					if let TrayIconEvent::Click { button, button_state, .. } = event {

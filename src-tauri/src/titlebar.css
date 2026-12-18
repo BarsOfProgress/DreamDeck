@@ -11,10 +11,6 @@
 #dreamdeck-header label {
 	font: bold 14px "Inter", "Noto Sans", sans-serif;
 }
-#dreamdeck-header .deck-tile {
-	background: #78b6ff;
-	border-radius: 2px;
-}
 #dreamdeck-header button.deck-control {
 	min-width: 32px;
 	min-height: 26px;

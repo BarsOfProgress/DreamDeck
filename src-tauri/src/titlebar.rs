@@ -11,16 +11,21 @@ pub fn install(window: &gtk::ApplicationWindow) -> Result<(), gtk::glib::Error> 
 	}
 
 	let title = gtk::Box::new(gtk::Orientation::Horizontal, 7);
-	let mark = gtk::Grid::new();
-	mark.set_column_spacing(2);
-	mark.set_row_spacing(2);
+	let mark = gtk::DrawingArea::new();
+	mark.set_size_request(18, 18);
 	mark.set_valign(gtk::Align::Center);
-	for i in 0..4 {
-		let tile = gtk::Frame::new(None);
-		tile.set_shadow_type(gtk::ShadowType::None);
-		tile.set_size_request(6, 6);
-		tile.style_context().add_class("deck-tile");
-		mark.attach(&tile, i % 2, i / 2, 1, 1);
+	let loader = gtk::gdk_pixbuf::PixbufLoader::new();
+	loader.set_size(36, 36);
+	loader.write(include_bytes!("../icons/dreamdeck.svg"))?;
+	loader.close()?;
+	if let Some(logo) = loader.pixbuf() {
+		mark.connect_draw(move |_, cr| {
+			use gtk::gdk::prelude::GdkContextExt;
+			cr.scale(0.5, 0.5);
+			cr.set_source_pixbuf(&logo, 0.0, 0.0);
+			let _ = cr.paint();
+			gtk::glib::Propagation::Proceed
+		});
 	}
 	title.pack_start(&mark, false, false, 0);
 	title.pack_start(&gtk::Label::new(Some(crate::shared::PRODUCT_NAME)), false, false, 0);
