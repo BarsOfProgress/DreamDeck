@@ -117,6 +117,7 @@
 	"property_inspector.none": "This action has no additional settings.",
 	"property_inspector.title": "Property inspector",
 	"settings.autolaunch": "Start at login:",
+	"settings.start_minimized": "Start minimized:",
 	"settings.autolaunch.tooltip.1": "If this option is enabled, {{PRODUCT_NAME}} will automatically start at login.",
 	"settings.autolaunch.tooltip.2": "If you used Flatpak to install {{PRODUCT_NAME}}, this option may not function as intended.",
 	"settings.background": "Run in background:",

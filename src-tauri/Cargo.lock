@@ -1421,6 +1421,56 @@ dependencies = [
 ]
 
 [[package]]
+name = "dreamdeck"
+version = "2.14.3"
+dependencies = [
+ "active-win-pos-rs",
+ "anyhow",
+ "auto-launch",
+ "base64 0.22.1",
+ "built",
+ "chrono",
+ "dashmap",
+ "elgato-streamdeck",
+ "fix-path-env",
+ "font-loader",
+ "futures",
+ "gtk",
+ "hidapi",
+ "image",
+ "json-patch",
+ "libc",
+ "log",
+ "log-panics",
+ "open",
+ "os_info",
+ "path-slash",
+ "psp",
+ "reqwest 0.13.1",
+ "semver",
+ "serde",
+ "serde-inline-default",
+ "serde_json",
+ "serde_with",
+ "streamdeck-strip-render",
+ "sysinfo",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-aptabase",
+ "tauri-plugin-cors-fetch",
+ "tauri-plugin-deep-link",
+ "tauri-plugin-dialog",
+ "tauri-plugin-log",
+ "tauri-plugin-single-instance",
+ "tiny_http",
+ "tokio",
+ "tokio-tungstenite",
+ "urlencoding",
+ "windows-sys 0.61.2",
+ "zip",
+]
+
+[[package]]
 name = "dtoa"
 version = "1.0.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3529,56 +3579,6 @@ dependencies = [
  "is-wsl",
  "libc",
  "pathdiff",
-]
-
-[[package]]
-name = "opendeck"
-version = "2.14.3"
-dependencies = [
- "active-win-pos-rs",
- "anyhow",
- "base64 0.22.1",
- "built",
- "chrono",
- "dashmap",
- "elgato-streamdeck",
- "fix-path-env",
- "font-loader",
- "futures",
- "gtk",
- "hidapi",
- "image",
- "json-patch",
- "libc",
- "log",
- "log-panics",
- "open",
- "os_info",
- "path-slash",
- "psp",
- "reqwest 0.13.1",
- "semver",
- "serde",
- "serde-inline-default",
- "serde_json",
- "serde_with",
- "streamdeck-strip-render",
- "sysinfo",
- "tauri",
- "tauri-build",
- "tauri-plugin-aptabase",
- "tauri-plugin-autostart",
- "tauri-plugin-cors-fetch",
- "tauri-plugin-deep-link",
- "tauri-plugin-dialog",
- "tauri-plugin-log",
- "tauri-plugin-single-instance",
- "tiny_http",
- "tokio",
- "tokio-tungstenite",
- "urlencoding",
- "windows-sys 0.61.2",
- "zip",
 ]
 
 [[package]]
@@ -5879,20 +5879,6 @@ dependencies = [
  "tauri-plugin",
  "time",
  "tokio",
-]
-
-[[package]]
-name = "tauri-plugin-autostart"
-version = "2.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "459383cebc193cdd03d1ba4acc40f2c408a7abce419d64bdcd2d745bc2886f70"
-dependencies = [
- "auto-launch",
- "serde",
- "serde_json",
- "tauri",
- "tauri-plugin",
- "thiserror 2.0.18",
 ]
 
 [[package]]

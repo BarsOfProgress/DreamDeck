@@ -136,6 +136,7 @@ pub struct Settings {
 	pub rotation: u16,
 	pub background: bool,
 	pub autolaunch: bool,
+	pub start_minimized: bool,
 	pub updatecheck: bool,
 	pub statistics: bool,
 	pub separatewine: bool,
@@ -154,6 +155,8 @@ impl Default for Settings {
 			rotation: 0,
 			background: !is_flatpak(),
 			autolaunch: false,
+			// Previous releases always added --hide to login shortcuts.
+			start_minimized: true,
 			updatecheck: option_env!("OPENDECK_DISABLE_UPDATE_CHECK").is_none() && !is_flatpak(),
 			// Consent is given by the user on install so it is OK to have the default be `true`
 			statistics: true,

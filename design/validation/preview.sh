@@ -23,4 +23,4 @@ with open(sys.argv[1], "w") as stream:
                    Version="1.0.0", DeviceNamespace="qa", Category="Preview",
                    CodePathLin="device", OS=[dict(Platform="linux")]), stream)
 PY
-dbus-run-session -- ./src-tauri/target/release/opendeck
+dbus-run-session -- ./src-tauri/target/release/dreamdeck

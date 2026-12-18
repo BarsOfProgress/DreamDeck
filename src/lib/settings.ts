@@ -7,6 +7,7 @@ export type Settings = {
 	rotation: number;
 	background: boolean;
 	autolaunch: boolean;
+	start_minimized: boolean;
 	updatecheck: boolean;
 	statistics: boolean;
 	separatewine: boolean;

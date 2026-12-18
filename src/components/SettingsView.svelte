@@ -138,6 +138,11 @@
 			</Tooltip>
 		</div>
 
+		<div class="flex flex-row items-center m-2 space-x-2" class:opacity-50={!$settings.autolaunch}>
+			<label for="settings-start-minimized" class="text-neutral-400">{$t("settings.start_minimized")}</label>
+			<input type="checkbox" id="settings-start-minimized" bind:checked={$settings.start_minimized} disabled={!$settings.autolaunch} />
+		</div>
+
 		<div class="flex flex-row items-center m-2 space-x-2">
 			<label for="settings-updatecheck" class="text-neutral-400">{$t("settings.updatecheck")}</label>
 			<input type="checkbox" bind:checked={$settings.updatecheck} id="settings-updatecheck" />

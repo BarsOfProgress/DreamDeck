@@ -1,11 +1,11 @@
 [package]
-name = "opendeck"
+name = "dreamdeck"
 version = "2.14.3"
 description = "Use stream controllers"
 authors = ["Aman Khanna (nekename)"]
 license = "GPL-3.0-or-later"
 repository = "https://github.com/nekename/OpenDeck"
-default-run = "opendeck"
+default-run = "dreamdeck"
 edition = "2024"
 
 [build-dependencies]
@@ -35,7 +35,6 @@ open = "5.3"
 tauri-plugin-log = "2.8"
 tauri-plugin-cors-fetch = "4.2"
 tauri-plugin-single-instance = { version = "2.4", features = ["deep-link"] }
-tauri-plugin-autostart = "2.5"
 tauri-plugin-dialog = "2.6"
 tauri-plugin-deep-link = "2.4"
 tauri-plugin-aptabase = "1.0"
@@ -55,6 +54,9 @@ fix-path-env = { git = "https://github.com/tauri-apps/fix-path-env-rs", rev = "c
 font-loader = "0.11"
 chrono = "0.4"
 psp = { git = "https://github.com/pewsheen/psp", rev = "d2936425122e26822a2c126e958ca966cac82b3c" }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+auto-launch = "0.5"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libc = "0.2"

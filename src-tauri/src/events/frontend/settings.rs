@@ -9,8 +9,6 @@ use std::path::{Path, PathBuf};
 
 use path_slash::PathExt;
 use tauri::{AppHandle, Manager, command};
-#[cfg(not(debug_assertions))]
-use tauri_plugin_autostart::ManagerExt;
 use tauri_plugin_dialog::{DialogExt, FilePath};
 use zip::{ZipWriter, write::FileOptions};
 
@@ -21,17 +19,13 @@ pub async fn get_settings() -> crate::store::Settings {
 
 #[command]
 pub async fn set_settings(_app: AppHandle, settings: crate::store::Settings) -> Result<(), Error> {
-	#[cfg(not(debug_assertions))]
-	let _ = match settings.autolaunch {
-		true => _app.autolaunch().enable(),
-		false => _app.autolaunch().disable(),
-	};
-
 	crate::events::outbound::devices::set_brightness(settings.brightness).await?;
 	crate::device_sleep::update_sleep_timeout_minutes(settings.sleep_timeout_minutes).await?;
 	crate::device_sleep::update_sleep_when_computer_locked(settings.sleep_when_computer_locked).await?;
 
 	let mut store = crate::store::SETTINGS_MUT.lock().await;
+	#[cfg(not(debug_assertions))]
+	crate::autostart::sync(&_app, &settings)?;
 	store.value = settings;
 	store.save()?;
 	Ok(())
