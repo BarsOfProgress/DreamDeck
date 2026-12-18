@@ -102,7 +102,7 @@ mod tests {
 		assert!(THEMES.contains_key("Graphite"));
 		assert_eq!(entries["OLED"]["bg"], "#000000");
 		for mode in ["light", "dark"] {
-			assert!(entries.values().filter(|p| p["mode"] == mode).count() >= 15);
+			assert!(entries.values().filter(|p| p["mode"] == mode).count() >= 25);
 		}
 		for palette in entries.values() {
 			for key in ["bg", "panel", "header", "field", "text", "muted", "line", "accent"] {
