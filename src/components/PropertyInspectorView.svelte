@@ -3,6 +3,7 @@
 	import type { DeviceInfo } from "$lib/DeviceInfo";
 	import type { Profile } from "$lib/Profile";
 
+	import { currentTheme, themes } from "$lib/themes";
 	import { t } from "$lib/i18n";
 	import { getWebserverUrl, getWebSocketPort } from "$lib/ports";
 	import { inspectedInstance } from "$lib/propertyInspector";
@@ -18,6 +19,11 @@
 	export let device: DeviceInfo;
 	export let profile: Profile;
 
+	function themeInspector(instance: ActionInstance, name: string) {
+		if (instance.action.plugin !== "com.amansprojects.starterpack.sdPlugin") return;
+		iframes[instance.context]?.contentWindow?.postMessage({ event: "dreamdeckTheme", palette: themes[name] }, getWebserverUrl());
+	}
+
 	async function iframeOnLoad(event: Event, instance: ActionInstance) {
 		const iframe = iframes[instance.context] ?? event.target;
 		const split = instance.context.split(".");
@@ -31,6 +37,7 @@
 		}
 
 		if (instance == null || !iframe?.src || !iframe.src.startsWith(getWebserverUrl())) return;
+		themeInspector(instance, $currentTheme);
 		const info = JSON.stringify(await invoke("make_info", { plugin: instance.action.plugin }));
 
 		iframe?.contentWindow?.postMessage(
@@ -167,6 +174,8 @@
 		.reduce((prev, current) => prev.concat(current.children ? [current, ...current.children] : current), [] as ActionInstance[])
 		.concat(profile.sliders.filter(nonNull))
 		.concat(profile.infobars.filter(nonNull));
+
+	$: for (const instance of instances) themeInspector(instance, $currentTheme);
 
 	listen("plugin_reloaded", ({ payload }: { payload: string }) => {
 		for (const instance of instances) {

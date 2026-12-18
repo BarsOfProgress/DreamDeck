@@ -51,6 +51,9 @@ fn show_window(app: &AppHandle) -> Result<(), tauri::Error> {
 fn hide_window(app: &AppHandle) -> Result<(), tauri::Error> {
 	let window = app.get_webview_window("main").ok_or_else(|| tauri::Error::WebviewNotFound)?;
 	window.hide()?;
+	if let Some(picker) = app.get_webview_window("themes") {
+		picker.close()?;
+	}
 
 	#[cfg(target_os = "macos")]
 	{

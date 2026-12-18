@@ -79,7 +79,19 @@ pub async fn init_webserver(prefix: PathBuf) {
 
 					window.addEventListener("message", (event) => {
 						const data = event.data;
-						if (data.event == "connect") {
+						if (event.source === parent && data.event === "dreamdeckTheme") {
+							const p = data.palette;
+							const style = document.documentElement.style;
+							style.colorScheme = p.mode;
+							style.setProperty("--sdpi-bgcolor", p.bg);
+							style.setProperty("--sdpi-background", p.field);
+							style.setProperty("--sdpi-color", p.text);
+							style.setProperty("--sdpi-buttonbordercolor", p.muted);
+							style.setProperty("--sdpi-bordercolor", p.line);
+							style.setProperty("--sdpi-linecolor", p.line);
+							style.accentColor = p.accent;
+							document.body.style.color = p.muted;
+						} else if (data.event == "connect") {
 							event.stopImmediatePropagation();
 							if (typeof connectOpenActionSocket === "function") connectOpenActionSocket(...data.payload);
 							else connectElgatoStreamDeckSocket(...data.payload);

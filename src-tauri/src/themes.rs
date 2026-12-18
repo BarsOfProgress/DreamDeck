@@ -91,3 +91,24 @@ pub async fn select_theme(app: AppHandle, name: String) -> Result<(), String> {
 	}
 	app.emit("theme-changed", name).map_err(|e| e.to_string())
 }
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn catalogue_has_valid_colours_and_both_modes() {
+		let entries: HashMap<String, HashMap<String, String>> = serde_json::from_str(include_str!("../../src/lib/themes.json")).unwrap();
+		assert!(THEMES.contains_key("Graphite"));
+		assert_eq!(entries["OLED"]["bg"], "#000000");
+		for mode in ["light", "dark"] {
+			assert!(entries.values().filter(|p| p["mode"] == mode).count() >= 15);
+		}
+		for palette in entries.values() {
+			for key in ["bg", "panel", "header", "field", "text", "muted", "line", "accent"] {
+				let value = &palette[key];
+				assert!(value.starts_with('#') && value.len() == 7 && value[1..].bytes().all(|b| b.is_ascii_hexdigit()));
+			}
+		}
+	}
+}
