@@ -3,6 +3,7 @@
 	import type { Profile } from "$lib/Profile";
 
 	import { t } from "$lib/i18n";
+	import { inspectedInstance } from "$lib/propertyInspector";
 	import { profileManager } from "$lib/singletons";
 
 	import { invoke } from "@tauri-apps/api/core";
@@ -11,6 +12,12 @@
 	export let devices: { [id: string]: DeviceInfo } = {};
 	export let value: string;
 	export let selectedProfiles: { [id: string]: Profile } = {};
+
+	let previousDevice: string | undefined;
+	$: if (previousDevice !== value) {
+		previousDevice = value;
+		$inspectedInstance = null;
+	}
 
 	let registered: string[] = [];
 	$: {

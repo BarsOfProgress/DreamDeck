@@ -1,6 +1,16 @@
 <script lang="ts">
 	import type { Action } from "$lib/Action";
 
+	import Stack from "phosphor-svelte/lib/Stack";
+	import ToggleLeft from "phosphor-svelte/lib/ToggleLeft";
+	import TerminalWindow from "phosphor-svelte/lib/TerminalWindow";
+	import Globe from "phosphor-svelte/lib/Globe";
+	import Keyboard from "phosphor-svelte/lib/Keyboard";
+	import Swap from "phosphor-svelte/lib/Swap";
+	import Sun from "phosphor-svelte/lib/Sun";
+	import SquaresFour from "phosphor-svelte/lib/SquaresFour";
+	import ListBullets from "phosphor-svelte/lib/ListBullets";
+	import CaretDown from "phosphor-svelte/lib/CaretDown";
 	import MagnifyingGlass from "phosphor-svelte/lib/MagnifyingGlass";
 
 	import { t } from "$lib/i18n";
@@ -10,6 +20,21 @@
 	import { PRODUCT_NAME } from "$lib/singletons";
 
 	import { invoke } from "@tauri-apps/api/core";
+
+	const glyphs: Record<string, typeof Stack> = {
+		"opendeck.multiaction": Stack,
+		"opendeck.toggleaction": ToggleLeft,
+		"com.amansprojects.starterpack.runcommand": TerminalWindow,
+		"com.amansprojects.starterpack.openurl": Globe,
+		"com.amansprojects.starterpack.inputsimulation": Keyboard,
+		"com.amansprojects.starterpack.switchprofile": Swap,
+		"com.amansprojects.starterpack.devicebrightness": Sun,
+	};
+	let library: HTMLDivElement;
+	function toggleCategories() {
+		const expand = !library.querySelector("details[open]");
+		for (const group of library.querySelectorAll("details")) group.open = expand;
+	}
 
 	let categories: { [name: string]: { icon?: string; actions: Action[] } } = {};
 	let plugins: any[] = [];
@@ -27,7 +52,7 @@
 			.sort((a, b) => (a[0] == PRODUCT_NAME ? -1 : b[0] == PRODUCT_NAME ? 1 : a[0].localeCompare(b[0])))
 			.map(([categoryName, { icon, actions }]): [string, { icon?: string; actions: Action[] }] => {
 				if (!categoryName.toLowerCase().includes(lowerCaseQuery)) {
-					actions = actions.filter((action) => action.name.toLowerCase().includes(lowerCaseQuery));
+					actions = actions.filter((action) => ($localisations?.[action.plugin]?.[action.uuid]?.Name ?? action.name).toLowerCase().includes(lowerCaseQuery));
 				}
 				return [categoryName, { icon, actions }];
 			})
@@ -76,17 +101,30 @@
 	}
 </script>
 
-<div class="flex flex-col w-[32%] shrink-0 h-full bg-neutral-900 border-l border-neutral-700">
-	<div class="flex flex-row items-center m-2 bg-neutral-700 border border-neutral-600 rounded-lg">
-		<MagnifyingGlass size="13" class="ml-2 mr-1 text-neutral-300" />
-		<input bind:value={query} class="w-full p-1 text-sm text-neutral-300" placeholder={$t("action_list.search_placeholder")} type="search" spellcheck="false" />
+<div class="library flex flex-col w-[32%] shrink-0 h-full">
+	<div class="flex items-center h-[50px] shrink-0 px-4 gap-3 bg-[#282828]">
+		<label class="flex items-center grow min-w-0 h-[25px] px-2 gap-2 bg-[#393939] rounded-sm text-neutral-400 focus-within:ring-1">
+			<MagnifyingGlass size="15" />
+			<input
+				bind:value={query}
+				class="min-w-0 w-full text-[#e5e5e5]"
+				aria-label={$t("action_list.search_placeholder")}
+				placeholder={$t("action_list.search_placeholder")}
+				type="search"
+				spellcheck="false"
+			/>
+		</label>
+		<button class="hover:text-white" on:click={toggleCategories} title={$t("action_list.toggle")} aria-label={$t("action_list.toggle")}
+			><ListBullets size="19" /></button
+		>
 	</div>
 
 	<span id="action-list-hint" class="sr-only">{$t("action_list.hint")}</span>
-	<div class="grow overflow-auto select-none divide-y divide-neutral-800!">
-		{#each filteredCategories as [name, { icon, actions }]}
+	<div bind:this={library} class="grow overflow-auto select-none">
+		{#each filteredCategories as [name, { icon, actions }] (name)}
 			<details open>
-				<summary class="pl-4 py-3 text-lg font-semibold text-neutral-300 hover:bg-neutral-800 transition-colors cursor-pointer">
+				<summary class="cursor-pointer">
+					<span class="arrow"><CaretDown size="13" weight="bold" /></span>
 					{#if icon || (actions[0] && plugins.find((x) => x.id == actions[0].plugin) && categories[name].actions.every((x) => x.plugin == actions[0].plugin))}
 						<img
 							src={icon
@@ -95,15 +133,17 @@
 									: icon.replace("opendeck", "")
 								: getWebserverUrl(plugins.find((x) => x.id == actions[0].plugin).icon)}
 							alt={name}
-							class="w-5 h-5 rounded-xs ml-1 -mt-1 inline"
+							class="grayscale object-contain size-6"
 						/>
+					{:else}
+						<SquaresFour size="23" />
 					{/if}
-					<span class="ml-1">{name}</span>
+					<span>{name}</span>
 				</summary>
 				<div role="listbox" aria-label={name} aria-describedby="action-list-hint" tabindex="-1" on:keydown={handleListKeydown} on:focusin={handleListFocusin}>
 					{#each actions as action, i}
 						<div
-							class="flex flex-row items-center p-2 pl-6 bg-neutral-950 hover:bg-neutral-900 transition-colors border-t border-neutral-800 cursor-grab active:cursor-grabbing"
+							class="cursor-grab active:cursor-grabbing"
 							draggable="true"
 							title={$localisations?.[action.plugin]?.[action.uuid]?.Tooltip ?? action.tooltip}
 							role="option"
@@ -121,12 +161,16 @@
 								}
 							}}
 						>
-							<img
-								src={!action.icon.startsWith("opendeck/") ? getWebserverUrl(action.icon) : action.icon.replace("opendeck", "")}
-								alt=""
-								class="m-0.5 mr-3 w-11 h-11 rounded-lg border border-neutral-700 pointer-events-none"
-							/>
-							<span class="text-neutral-400">{$localisations?.[action.plugin]?.[action.uuid]?.Name ?? action.name}</span>
+							{#if Object.hasOwn(glyphs, action.uuid)}
+								<svelte:component this={glyphs[action.uuid]} size="21" />
+							{:else}
+								<img
+									src={!action.icon.startsWith("opendeck/") ? getWebserverUrl(action.icon) : action.icon.replace("opendeck", "")}
+									alt=""
+									class="size-5 object-contain grayscale pointer-events-none"
+								/>
+							{/if}
+							<span>{$localisations?.[action.plugin]?.[action.uuid]?.Name ?? action.name}</span>
 						</div>
 					{/each}
 				</div>
@@ -135,3 +179,49 @@
 	</div>
 	<footer class="flex justify-end items-center h-10 shrink-0 px-4 bg-[#282828]"><slot /></footer>
 </div>
+
+<style>
+	.library {
+		background: #222;
+		color: #a0a0a0;
+		border-left: 1px solid #202020;
+		font-size: 13px;
+		scrollbar-color: #666 #282828;
+		scrollbar-width: thin;
+	}
+	summary,
+	[role="option"] {
+		display: grid;
+		align-items: center;
+		grid-template-columns: 34px 32px minmax(0, 1fr);
+		padding-right: 10px;
+		min-height: 40px;
+		overflow-wrap: anywhere;
+	}
+	summary {
+		min-height: 50px;
+		border-top: 1px solid #202020;
+		background: #282828;
+		color: #e5e5e5;
+		font-weight: bold;
+		list-style: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	.arrow {
+		justify-self: center;
+		color: #a0a0a0;
+	}
+	details:not([open]) .arrow {
+		transform: rotate(-90deg);
+	}
+	[role="option"]::before {
+		content: "";
+	}
+	summary:hover,
+	[role="option"]:hover {
+		background: #333;
+		color: #e5e5e5;
+	}
+</style>
