@@ -125,7 +125,7 @@
 			{@const owner = actions[0].plugin}
 			{@const plugin = categories[name].actions.every((action) => action.plugin === owner) && plugins.find((entry) => entry.id === owner)}
 			{@const artwork = plugin?.icon || icon}
-			<details open>
+			<details open={query.trim().length > 0}>
 				<summary class="cursor-pointer">
 					<span class="arrow"><CaretDown size="13" weight="bold" /></span>
 					{#if artwork}
