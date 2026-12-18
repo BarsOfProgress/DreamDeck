@@ -4,6 +4,10 @@
 @import "tailwindcss/preflight.css";
 @import "tailwindcss/utilities.css";
 
+body {
+	font-family: "Inter UI Variable", system-ui, sans-serif;
+}
+
 *,
 ::after,
 ::before,

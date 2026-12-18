@@ -50,18 +50,13 @@
 	(async () => (devices = await invoke("get_devices")))();
 	listen("devices", ({ payload }: { payload: { [id: string]: DeviceInfo } }) => (devices = payload));
 
-	let measure: HTMLSpanElement;
-	let selectWidth = 0;
-	$: if (value && measure && devices[value]) {
-		measure.textContent = devices[value].name;
-		selectWidth = measure.offsetWidth + 25;
-	}
+	let labelWidth = 0;
 </script>
 
 {#if Object.keys(devices).length > 0}
 	<div class="select-device-wrapper">
-		<span bind:this={measure} class="invisible fixed whitespace-pre pointer-events-none text-[16px] font-bold" aria-hidden="true"></span>
-		<select bind:value style:width="{selectWidth}px" aria-label={$t("device_selector.device")}>
+		<span bind:offsetWidth={labelWidth} class="invisible fixed whitespace-pre pointer-events-none text-[16px] font-bold" aria-hidden="true">{devices[value]?.name ?? ""}</span>
+		<select bind:value style:width="{labelWidth + 25}px" aria-label={$t("device_selector.device")}>
 			<option value="" disabled selected>{$t("device_selector.choose_device")}</option>
 
 			{#each Object.entries(devices).sort() as [id, device]}

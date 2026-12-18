@@ -185,17 +185,12 @@
 		}
 	}
 
-	let measure: HTMLSpanElement;
-	let selectWidth = 0;
-	$: if (value && measure) {
-		measure.textContent = value.includes("/") ? value.split("/")[1] : value;
-		selectWidth = measure.offsetWidth + 23;
-	}
+	let labelWidth = 0;
 </script>
 
 <div class="select-profile-wrapper">
-	<span bind:this={measure} class="invisible fixed whitespace-pre pointer-events-none text-[13px]" aria-hidden="true"></span>
-	<select bind:value style:width="{selectWidth}px" aria-label={$t("profile_manager.label")}>
+	<span bind:offsetWidth={labelWidth} class="invisible fixed whitespace-pre pointer-events-none text-[13px]" aria-hidden="true">{value?.includes("/") ? value.split("/")[1] : value}</span>
+	<select bind:value style:width="{labelWidth + 23}px" aria-label={$t("profile_manager.label")}>
 		{#each Object.entries(folders).sort() as [id, profiles]}
 			{#if id && profiles.length}
 				<optgroup label={id}>
