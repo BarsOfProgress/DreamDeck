@@ -15,9 +15,9 @@
 	background: #78b6ff;
 	border-radius: 2px;
 }
-#dreamdeck-header button.titlebutton {
-	min-width: 26px;
-	min-height: 24px;
+#dreamdeck-header button.deck-control {
+	min-width: 32px;
+	min-height: 26px;
 	margin: 0;
 	padding: 0;
 	background: transparent;
@@ -27,10 +27,10 @@
 	color: #c6c6c6;
 	-gtk-icon-shadow: none;
 }
-#dreamdeck-header button.titlebutton:hover {
+#dreamdeck-header button.deck-control:hover {
 	background: #484848;
 	color: white;
 }
-#dreamdeck-header button.close:hover {
+#dreamdeck-header button.deck-close:hover {
 	background: #b44343;
 }
