@@ -224,7 +224,7 @@
 </script>
 
 <button
-	class="px-3 h-[23px] text-xs text-[#e5e5e5] hover:bg-neutral-700 border border-neutral-400"
+	class="px-3 h-[23px] text-xs text-[var(--deck-text)] hover:bg-neutral-700 border border-neutral-400"
 	on:click={() => (showPopup = true)}
 >
 	{$t("plugin_manager.button")}

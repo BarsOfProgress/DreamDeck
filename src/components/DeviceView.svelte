@@ -261,7 +261,7 @@
 	.deck :global(canvas) {
 		width: calc(var(--pitch) * 0.83);
 		height: auto;
-		--face: #222;
+		--face: var(--deck-panel);
 		--rim: linear-gradient(155deg, #777a7e, #494b4e 32%, #353639 70%, #232426);
 		border: clamp(2px, 0.59cqw, 4px) solid transparent;
 		border-radius: 20%;
@@ -270,6 +270,13 @@
 			var(--rim) border-box;
 		box-shadow: 0 0 0 1px #171819, 0 2px 2px #0005;
 		outline: none;
+	}
+	:global(html:not([data-theme="Graphite"])) .deck :global(canvas) {
+		--rim: linear-gradient(155deg, var(--deck-muted), var(--color-neutral-600));
+		box-shadow: 0 0 0 1px var(--deck-line);
+	}
+	:global(html:not([data-theme="Graphite"])) .deck :global(canvas:is(:hover, .inspected, :focus-visible)) {
+		--rim: linear-gradient(var(--deck-accent), var(--deck-accent));
 	}
 	.deck :global(canvas[draggable="true"]) {
 		width: calc(var(--pitch) * 0.79);

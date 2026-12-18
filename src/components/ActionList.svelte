@@ -102,19 +102,19 @@
 </script>
 
 <div class="library flex flex-col w-[32%] shrink-0 h-full">
-	<div class="flex items-center h-[50px] shrink-0 px-4 gap-3 bg-[#282828]">
-		<label class="flex items-center grow min-w-0 h-[25px] px-2 gap-2 bg-[#393939] rounded-sm text-neutral-400 focus-within:ring-1">
+	<div class="flex items-center h-[50px] shrink-0 px-4 gap-3 bg-[var(--deck-header)]">
+		<label class="flex items-center grow min-w-0 h-[25px] px-2 gap-2 bg-[var(--deck-field)] rounded-sm text-neutral-400 focus-within:ring-1">
 			<MagnifyingGlass size="15" />
 			<input
 				bind:value={query}
-				class="min-w-0 w-full text-[#e5e5e5]"
+				class="min-w-0 w-full text-[var(--deck-text)]"
 				aria-label={$t("action_list.search_placeholder")}
 				placeholder={$t("action_list.search_placeholder")}
 				type="search"
 				spellcheck="false"
 			/>
 		</label>
-		<button class="hover:text-white" on:click={toggleCategories} title={$t("action_list.toggle")} aria-label={$t("action_list.toggle")}
+		<button class="hover:text-neutral-100" on:click={toggleCategories} title={$t("action_list.toggle")} aria-label={$t("action_list.toggle")}
 			><ListBullets size="19" /></button
 		>
 	</div>
@@ -135,7 +135,7 @@
 							class="object-contain size-6 rounded-sm"
 						/>
 					{:else}
-						<SquaresFour size="23" color="#78b6ff" weight="fill" />
+						<SquaresFour size="23" color="var(--deck-accent)" weight="fill" />
 					{/if}
 					<span>{name}</span>
 				</summary>
@@ -176,16 +176,16 @@
 			</details>
 		{/each}
 	</div>
-	<footer class="flex justify-end items-center h-10 shrink-0 px-4 bg-[#282828]"><slot /></footer>
+	<footer class="flex justify-end items-center h-10 shrink-0 px-4 bg-[var(--deck-header)]"><slot /></footer>
 </div>
 
 <style>
 	.library {
-		background: #222;
-		color: #a0a0a0;
-		border-left: 1px solid #202020;
+		background: var(--deck-panel);
+		color: var(--deck-muted);
+		border-left: 1px solid var(--deck-line);
 		font-size: 13px;
-		scrollbar-color: #666 #282828;
+		scrollbar-color: var(--color-neutral-500) var(--deck-header);
 		scrollbar-width: thin;
 	}
 	summary,
@@ -199,9 +199,9 @@
 	}
 	summary {
 		min-height: 50px;
-		border-top: 1px solid #202020;
-		background: #282828;
-		color: #e5e5e5;
+		border-top: 1px solid var(--deck-line);
+		background: var(--deck-header);
+		color: var(--deck-text);
 		font-weight: bold;
 		list-style: none;
 	}
@@ -210,7 +210,7 @@
 	}
 	.arrow {
 		justify-self: center;
-		color: #a0a0a0;
+		color: var(--deck-muted);
 	}
 	details:not([open]) .arrow {
 		transform: rotate(-90deg);
@@ -220,7 +220,7 @@
 	}
 	summary:hover,
 	[role="option"]:hover {
-		background: #333;
-		color: #e5e5e5;
+		background: var(--color-neutral-600);
+		color: var(--deck-text);
 	}
 </style>

@@ -1,6 +1,7 @@
 export type Settings = {
 	version: string;
 	language: string;
+	theme: string;
 	brightness: number;
 	sleep_timeout_minutes: number;
 	sleep_when_computer_locked: boolean;

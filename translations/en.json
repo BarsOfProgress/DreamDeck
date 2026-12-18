@@ -134,6 +134,7 @@
 	"settings.developer.tooltip": "This option enables features that make plugin development and debugging easier. Additionally, this option exposes all file paths on your device on the local webserver to allow symbolic linking of plugins, so you should disable it if it is not in use.",
 	"settings.disableelgato": "Disable Elgato device discovery:",
 	"settings.disableelgato.tooltip": "This option disables discovery of Elgato devices so that they can be managed by other software.",
+	"settings.theme": "Theme",
 	"settings.language": "Language:",
 	"settings.language.tooltip": "{{PRODUCT_NAME}} itself is not yet completely translated. Changing this setting will translate the text from installed plugins into your language for those that support it.",
 	"settings.open_config": "Open config",

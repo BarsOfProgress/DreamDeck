@@ -11,6 +11,7 @@ mod events;
 mod plugins;
 mod power_events;
 mod shared;
+mod themes;
 mod store;
 mod zip_extract;
 #[cfg(target_os = "linux")]
@@ -103,6 +104,8 @@ async fn main() {
 			frontend::plugins::remove_plugin,
 			frontend::plugins::reload_plugin,
 			frontend::plugins::show_settings_interface,
+			themes::open_themes,
+			themes::select_theme,
 			frontend::settings::get_settings,
 			frontend::settings::set_settings,
 			frontend::settings::open_config_directory,
@@ -116,7 +119,7 @@ async fn main() {
 			#[cfg(target_os = "linux")]
 			{
 				let main = app.get_webview_window("main").unwrap();
-				titlebar::install(&main.gtk_window()?)?;
+				titlebar::install(&main.gtk_window()?, PRODUCT_NAME)?;
 				if !std::env::args().any(|arg| arg == "--hide") {
 					main.show()?;
 				}
@@ -137,6 +140,8 @@ async fn main() {
 			}
 
 			let mut settings = store::get_settings();
+			#[cfg(target_os = "linux")]
+			themes::apply_header(&settings.value.theme);
 			use std::cmp::Ordering;
 			use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 			let current_version = semver::Version::parse(built_info::PKG_VERSION)?;

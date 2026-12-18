@@ -1,10 +1,10 @@
 #dreamdeck-header {
 	min-height: 34px;
 	padding: 0 5px;
-	background: #323232;
-	color: #e5e5e5;
+	background: @header;
+	color: @foreground;
 	border: none;
-	border-bottom: 1px solid #202020;
+	border-bottom: 1px solid @divider;
 	box-shadow: none;
 	text-shadow: none;
 }
@@ -20,13 +20,14 @@
 	border: none;
 	border-radius: 4px;
 	box-shadow: none;
-	color: #c6c6c6;
+	color: @foreground;
 	-gtk-icon-shadow: none;
 }
 #dreamdeck-header button.deck-control:hover {
-	background: #484848;
-	color: white;
+	background: @hover;
+	color: @foreground;
 }
 #dreamdeck-header button.deck-close:hover {
 	background: #b44343;
+	color: white;
 }

@@ -25,7 +25,7 @@
 
 <svelte:window on:dragover={(event) => event.preventDefault()} on:drop={(event) => event.preventDefault()} />
 
-<div class="flex flex-row h-screen bg-[#2c2c2c]">
+<div class="flex flex-row h-screen bg-[var(--deck-bg)]">
 	<div class="flex flex-col grow min-w-0">
 		<nav class="flex flex-row justify-between items-start pt-[4.5vh] px-[7%] shrink-0" class:hidden={$inspectedParentAction}>
 			<div class="flex flex-col items-start min-w-0 ml-[3.5%]">

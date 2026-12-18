@@ -188,9 +188,9 @@
 	}}
 />
 
-<div class="h-[40%] shrink-0 overflow-auto border-t-2 border-[#202020]" bind:this={iframeContainer}>
+<div class="h-[40%] shrink-0 overflow-auto border-t-2 border-[var(--deck-line)]" bind:this={iframeContainer}>
 	{#if typeof $inspectedInstance !== "string" || !instances.some((item) => item.context === $inspectedInstance && item.action.property_inspector)}
-		<p class="grid place-items-center h-full text-[13px] font-bold tracking-tight text-[#a0a0a0]">
+		<p class="grid place-items-center h-full text-[13px] font-bold tracking-tight text-[var(--deck-muted)]">
 			{#if !$inspectedInstance}
 				{$t("property_inspector.select")}
 			{:else if typeof $inspectedInstance === "string"}

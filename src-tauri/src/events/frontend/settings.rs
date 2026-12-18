@@ -26,6 +26,9 @@ pub async fn set_settings(_app: AppHandle, settings: crate::store::Settings) -> 
 	let mut store = crate::store::SETTINGS_MUT.lock().await;
 	#[cfg(not(debug_assertions))]
 	crate::autostart::sync(&_app, &settings)?;
+	// Theme changes are saved independently by the picker window.
+	let mut settings = settings;
+	settings.theme.clone_from(&store.value.theme);
 	store.value = settings;
 	store.save()?;
 	Ok(())

@@ -7,6 +7,7 @@
 	import Tooltip from "./Tooltip.svelte";
 
 	import { t } from "$lib/i18n";
+	import { currentTheme } from "$lib/themes";
 	import { settings } from "$lib/settings";
 	import { PRODUCT_NAME } from "$lib/singletons";
 
@@ -15,6 +16,14 @@
 	import { message } from "@tauri-apps/plugin-dialog";
 
 	let showPopup: boolean;
+	async function openThemes() {
+		try {
+			await invoke("open_themes");
+			showPopup = false;
+		} catch (error) {
+			await message(String(error));
+		}
+	}
 	let buildInfo: string;
 	(async () => (buildInfo = await invoke("get_build_info")))();
 
@@ -49,7 +58,7 @@
 </script>
 
 <button
-	class="p-1 text-[#a0a0a0] hover:text-white" title={$t("settings.button")} aria-label={$t("settings.button")}
+	class="p-1 text-[var(--deck-muted)] hover:text-neutral-100" title={$t("settings.button")} aria-label={$t("settings.button")}
 	on:click={() => (showPopup = true)}
 >
 	<Gear size="21" weight="light" />
@@ -89,6 +98,13 @@
 			</Tooltip>
 		</div>
 
+		<div class="flex flex-row items-center m-2 space-x-2">
+			<button class="flex items-center gap-2 px-3 py-1 text-sm bg-neutral-700 border border-neutral-600 rounded-lg hover:bg-neutral-600" on:click={openThemes}>
+				<span class="size-3 rounded-full bg-[var(--deck-accent)]"></span>
+				{$t("settings.theme")}
+			</button>
+			<span class="text-sm text-neutral-400">{$currentTheme}</span>
+		</div>
 		<div class="flex flex-row items-center m-2 space-x-2">
 			<label for="settings-brightness" class="text-neutral-400">{$t("settings.brightness")}</label>
 			<input type="range" min="0" max="100" bind:value={$settings.brightness} id="settings-brightness" />

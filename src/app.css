@@ -4,6 +4,36 @@
 @import "tailwindcss/preflight.css";
 @import "tailwindcss/utilities.css";
 
+:root {
+	--deck-bg: #2c2c2c;
+	--deck-panel: #222;
+	--deck-header: #282828;
+	--deck-field: #393939;
+	--deck-text: #e5e5e5;
+	--deck-muted: #a0a0a0;
+	--deck-accent: #78b6ff;
+	--deck-line: #202020;
+	--color-neutral-100: var(--deck-text);
+	--color-neutral-200: var(--deck-text);
+	--color-neutral-300: var(--deck-text);
+	--color-neutral-400: var(--deck-muted);
+	--color-neutral-500: color-mix(in srgb, var(--deck-muted) 58%, var(--deck-bg));
+	--color-neutral-600: color-mix(in srgb, var(--deck-muted) 32%, var(--deck-bg));
+	--color-neutral-700: var(--deck-field);
+	--color-neutral-800: var(--deck-bg);
+	--color-neutral-900: var(--deck-panel);
+	--color-blue-400: var(--deck-accent);
+	--color-blue-500: var(--deck-accent);
+	accent-color: var(--deck-accent);
+	color: var(--deck-text);
+	background: var(--deck-bg);
+}
+:root[data-mode="light"] {
+	--color-red-400: #b42335;
+	--color-yellow-400: #865900;
+	--color-green-400: #146938;
+	--color-green-600: #146938;
+}
 body {
 	font-family: "Inter UI Variable", system-ui, sans-serif;
 }
@@ -57,7 +87,7 @@ input[type="color"] {
 
 .select-device-wrapper select {
 	@apply appearance-none;
-	@apply font-bold text-[16px] text-[#e5e5e5];
+	@apply font-bold text-[16px] text-[var(--deck-text)];
 	@apply cursor-pointer;
 }
 
@@ -74,7 +104,7 @@ input[type="color"] {
 
 .select-profile-wrapper select {
 	@apply appearance-none;
-	@apply text-[13px] text-[#e5e5e5];
+	@apply text-[13px] text-[var(--deck-text)];
 	@apply cursor-pointer;
 }
 
@@ -180,5 +210,5 @@ input[type="color"] {
 	max-width: 100%;
 	padding-right: 16px;
 	text-overflow: ellipsis;
-	color-scheme: dark;
+	color-scheme: inherit;
 }
