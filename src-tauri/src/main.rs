@@ -11,6 +11,8 @@ mod power_events;
 mod shared;
 mod store;
 mod zip_extract;
+#[cfg(target_os = "linux")]
+mod titlebar;
 
 mod built_info {
 	include!(concat!(env!("OUT_DIR"), "/built.rs"));
@@ -109,6 +111,14 @@ async fn main() {
 		])
 		.setup(|app| {
 			APP_HANDLE.set(app.handle().clone()).unwrap();
+			#[cfg(target_os = "linux")]
+			{
+				let main = app.get_webview_window("main").unwrap();
+				titlebar::install(&main.gtk_window()?)?;
+				if !std::env::args().any(|arg| arg == "--hide") {
+					main.show()?;
+				}
+			}
 
 			#[cfg(windows)]
 			if !std::env::args().any(|v| v == "--hide") {
@@ -263,7 +273,7 @@ If you have already donated, thank you so much for your support!"#,
 				let res = reqwest::Client::new()
 					.get("https://api.github.com/repos/nekename/OpenDeck/releases/latest")
 					.header("Accept", "application/vnd.github+json")
-					.header("User-Agent", "OpenDeck")
+					.header("User-Agent", PRODUCT_NAME)
 					.send()
 					.await?
 					.json::<serde_json::Value>()

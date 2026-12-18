@@ -1,6 +1,6 @@
 {
-	"Name": "OpenDeck Starter Pack",
-	"Description": "OpenDeck starter pack plugin",
+	"Name": "DreamDeck Starter Pack",
+	"Description": "DreamDeck starter pack plugin",
 	"Author": "Aman Khanna (nekename)",
 	"Version": "2.14.3",
 	"CodePaths": {
@@ -14,7 +14,7 @@
 	"CodePathMac": "x86_64-apple-darwin/bin/opendeck-starterpack",
 	"CodePathLin": "x86_64-unknown-linux-gnu/bin/opendeck-starterpack",
 	"Icon": "icons/plugin",
-	"Category": "OpenDeck",
+	"Category": "DreamDeck",
 	"OS": [
 		{
 			"Platform": "mac",

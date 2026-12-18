@@ -73,6 +73,10 @@ pub async fn initialise_plugin(path: path::PathBuf, spawner_tx: mpsc::Sender<Spa
 	let plugin_uuid_2 = plugin_uuid.clone();
 
 	let mut manifest = manifest::read_manifest(&path)?;
+	// Existing starter packs may still carry the upstream category name.
+	if plugin_uuid == "com.amansprojects.starterpack.sdPlugin" && manifest.category == "OpenDeck" {
+		manifest.category = crate::shared::PRODUCT_NAME.to_owned();
+	}
 
 	if let Some(icon) = manifest.category_icon {
 		let category_icon_path = path.join(icon);

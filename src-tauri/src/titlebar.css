@@ -1,0 +1,36 @@
+#dreamdeck-header {
+	min-height: 34px;
+	padding: 0 5px;
+	background: #323232;
+	color: #e5e5e5;
+	border: none;
+	border-bottom: 1px solid #202020;
+	box-shadow: none;
+	text-shadow: none;
+}
+#dreamdeck-header label {
+	font: bold 14px "Inter", "Noto Sans", sans-serif;
+}
+#dreamdeck-header .deck-tile {
+	background: #78b6ff;
+	border-radius: 2px;
+}
+#dreamdeck-header button.titlebutton {
+	min-width: 26px;
+	min-height: 24px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: none;
+	border-radius: 4px;
+	box-shadow: none;
+	color: #c6c6c6;
+	-gtk-icon-shadow: none;
+}
+#dreamdeck-header button.titlebutton:hover {
+	background: #484848;
+	color: white;
+}
+#dreamdeck-header button.close:hover {
+	background: #b44343;
+}

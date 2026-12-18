@@ -1,3 +1,19 @@
 {
-	"productName": "opendeck"
+	"productName": "dreamdeck",
+	"app": {
+		"windows": [
+			{
+				"title": "DreamDeck",
+				"fullscreen": false,
+				"resizable": true,
+				"width": 840,
+				"height": 700,
+				"minWidth": 800,
+				"minHeight": 600,
+				"center": true,
+				"dragDropEnabled": false,
+				"visible": false
+			}
+		]
+	}
 }
