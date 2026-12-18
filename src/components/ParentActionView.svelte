@@ -134,7 +134,7 @@
 <!-- svelte-ignore a11y-no-noninteractive-element-interactions -->
 <div
 	bind:this={listEl}
-	class="flex flex-col h-128 overflow-auto"
+	class="flex flex-col flex-1 min-h-0 overflow-auto"
 	on:click={() => ($inspectedInstance = null)}
 	role="list"
 	aria-label="{parentUuid == 'opendeck.toggleaction' ? $t('parent_action_view.toggle') : $t('parent_action_view.multi')} {$t('parent_action_view.children')}"

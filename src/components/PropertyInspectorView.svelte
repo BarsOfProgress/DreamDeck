@@ -5,6 +5,7 @@
 
 	import { currentTheme, themes } from "$lib/themes";
 	import { t } from "$lib/i18n";
+	import InspectorDivider from "./InspectorDivider.svelte";
 	import { getWebserverUrl, getWebSocketPort } from "$lib/ports";
 	import { inspectedInstance } from "$lib/propertyInspector";
 
@@ -13,6 +14,7 @@
 
 	let iframes: { [context: string]: HTMLIFrameElement } = {};
 	let iframeContainer: HTMLDivElement;
+	let inspectorPercent = 40;
 	let iframeClosePopup: HTMLButtonElement;
 	let iframePopupsOpen: string[] = [];
 
@@ -197,7 +199,8 @@
 	}}
 />
 
-<div class="h-[40%] shrink-0 overflow-auto border-t-2 border-[var(--deck-line)]" bind:this={iframeContainer}>
+<InspectorDivider bind:percent={inspectorPercent} />
+<div id="inspector" class="shrink-0 overflow-auto" style:--size={inspectorPercent + "%"} bind:this={iframeContainer}>
 	{#if typeof $inspectedInstance !== "string" || !instances.some((item) => item.context === $inspectedInstance && item.action.property_inspector)}
 		<p class="grid place-items-center h-full text-[13px] font-bold tracking-tight text-[var(--deck-muted)]">
 			{#if !$inspectedInstance}
@@ -230,3 +233,9 @@
 		{/if}
 	{/each}
 </div>
+
+<style>
+	#inspector {
+		height: calc(var(--size) - 2px);
+	}
+</style>

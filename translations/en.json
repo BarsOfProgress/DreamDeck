@@ -115,6 +115,7 @@
 	"property_inspector.select": "Select a key to configure its action.",
 	"property_inspector.assign": "Drag an action onto this key.",
 	"property_inspector.none": "This action has no additional settings.",
+	"property_inspector.resize": "Drag to resize properties. Double-click to reset.",
 	"property_inspector.title": "Property inspector",
 	"settings.autolaunch": "Start at login:",
 	"settings.start_minimized": "Start minimized:",
