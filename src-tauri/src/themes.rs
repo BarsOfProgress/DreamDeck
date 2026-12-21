@@ -47,7 +47,7 @@ pub async fn open_themes(app: AppHandle) -> Result<(), String> {
 		return window.set_focus().map_err(|e| e.to_string());
 	}
 	let picker = WebviewWindowBuilder::new(&app, "themes", WebviewUrl::App("themes".into()))
-		.title("DreamDeck Themes")
+		.title("Gridlock Themes")
 		.inner_size(690., 650.)
 		.min_inner_size(440., 390.)
 		.center()
@@ -59,7 +59,7 @@ pub async fn open_themes(app: AppHandle) -> Result<(), String> {
 		let window = picker.clone();
 		app.run_on_main_thread(move || {
 			if let Ok(native) = window.gtk_window() {
-				if let Err(e) = crate::titlebar::install(&native, "DreamDeck Themes") {
+				if let Err(e) = crate::titlebar::install(&native, "Gridlock Themes") {
 					log::error!("{e}");
 				}
 			}

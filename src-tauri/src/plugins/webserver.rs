@@ -79,7 +79,7 @@ pub async fn init_webserver(prefix: PathBuf) {
 
 					window.addEventListener("message", (event) => {
 						const data = event.data;
-						if (event.source === parent && data.event === "dreamdeckTheme") {
+						if (event.source === parent && data.event === "gridlockTheme") {
 							const p = data.palette;
 							const style = document.documentElement.style;
 							style.colorScheme = p.mode;

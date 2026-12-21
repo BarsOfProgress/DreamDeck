@@ -30,7 +30,7 @@ def keyring(command, data=None):
 
 
 def save(credentials):
-    keyring(['store', '--label=DreamDeck · Discord Phoenix'], json.dumps(credentials).encode())
+    keyring(['store', '--label=Gridlock · Discord Phoenix'], json.dumps(credentials).encode())
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -43,7 +43,7 @@ def exchange(client_id, secret, **grant):
     body = urllib.parse.urlencode(fields).encode()
     request = urllib.request.Request(
         'https://discord.com/api/v10/oauth2/token', data=body,
-        headers={'User-Agent': 'DreamDeck (https://github.com/BarsOfProgress/DreamDeck, 0.2.1)',
+        headers={'User-Agent': 'Gridlock (https://github.com/BarsOfProgress, 0.2.1)',
                  'Content-Type': 'application/x-www-form-urlencoded'})
     try:
         with urllib.request.build_opener(NoRedirect).open(request, timeout=20) as response:

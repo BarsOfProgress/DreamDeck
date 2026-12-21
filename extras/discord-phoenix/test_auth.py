@@ -48,7 +48,7 @@ class Authorization(unittest.TestCase):
         transport.return_value = io.BytesIO(b'{"access_token":"test"}')
         auth.exchange('123', 'secret', grant_type='authorization_code', code='approved')
         request = transport.call_args.args[0]
-        self.assertTrue(request.get_header('User-agent').startswith('DreamDeck ('))
+        self.assertTrue(request.get_header('User-agent').startswith('Gridlock ('))
         self.assertEqual(request.full_url, 'https://discord.com/api/v10/oauth2/token')
         self.assertEqual(request.get_method(), 'POST')
         transport.side_effect = auth.urllib.error.HTTPError(request.full_url, 403, '', {}, io.BytesIO())

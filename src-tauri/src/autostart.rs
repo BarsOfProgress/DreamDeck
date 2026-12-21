@@ -13,7 +13,7 @@ fn update_shortcut(directory: &std::path::Path, executable: &std::path::Path, se
 	use gtk::glib::{KeyFile, KeyFileFlags};
 	use std::fs;
 
-	let file = directory.join("dreamdeck.desktop");
+	let file = directory.join("gridlock.desktop");
 	if !settings.autolaunch {
 		if let Err(error) = fs::remove_file(file) {
 			if error.kind() != std::io::ErrorKind::NotFound {
@@ -40,7 +40,7 @@ fn update_shortcut(directory: &std::path::Path, executable: &std::path::Path, se
 	}
 	entry.set_string(group, "Type", "Application");
 	entry.set_string(group, "Name", PRODUCT_NAME);
-	entry.set_string(group, "Comment", "Start DreamDeck at login");
+	entry.set_string(group, "Comment", "Start Gridlock at login");
 	entry.set_string(group, "Exec", &command);
 	entry.set_boolean(group, "Terminal", false);
 	entry.set_boolean(group, "StartupNotify", false);
@@ -73,10 +73,10 @@ mod tests {
 
 	#[test]
 	fn login_shortcut_tracks_settings() -> anyhow::Result<()> {
-		let directory = std::env::temp_dir().join(format!("dreamdeck-test-{}", std::process::id()));
+		let directory = std::env::temp_dir().join(format!("gridlock-test-{}", std::process::id()));
 		std::fs::create_dir(&directory)?;
-		let desktop = directory.join("dreamdeck.desktop");
-		let executable = std::path::Path::new("/opt/Dream Deck/dreamdeck");
+		let desktop = directory.join("gridlock.desktop");
+		let executable = std::path::Path::new("/opt/Grid Lock/gridlock");
 		let mut settings: Settings = serde_json::from_str(r#"{"autolaunch":true}"#)?;
 		assert!(settings.start_minimized);
 		for minimized in [true, false, true] {
@@ -85,7 +85,7 @@ mod tests {
 			let data = std::fs::read_to_string(&desktop)?;
 			let command = data.lines().find_map(|line| line.strip_prefix("Exec=")).unwrap();
 			let flag = if minimized { " --hide" } else { "" };
-			assert_eq!(command, format!("\"/opt/Dream Deck/dreamdeck\"{flag}"));
+			assert_eq!(command, format!("\"/opt/Grid Lock/gridlock\"{flag}"));
 		}
 		settings.autolaunch = false;
 		update_shortcut(&directory, executable, &settings)?;

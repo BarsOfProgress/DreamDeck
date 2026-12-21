@@ -3,7 +3,7 @@
 
 	export let percent: number;
 
-	const storageKey = "dreamdeck.inspectorPercent";
+	const storageKey = "gridlock.inspectorPercent";
 	const minimum = 18;
 	const maximum = 70;
 	const clamp = (value: number) => Math.min(maximum, Math.max(minimum, value));
@@ -11,7 +11,7 @@
 	let divider: HTMLDivElement;
 	let drag: { pointer: number; y: number; initial: number; height: number } | null = null;
 
-	const saved = localStorage.getItem(storageKey);
+	const saved = localStorage.getItem(storageKey) ?? localStorage.getItem("dreamdeck.inspectorPercent");
 	if (saved && Number.isFinite(Number(saved))) percent = clamp(Number(saved));
 
 	function save() {

@@ -2,7 +2,7 @@
 	"app": {
 		"windows": [
 			{
-				"title": "DreamDeck",
+				"title": "Gridlock",
 				"fullscreen": false,
 				"resizable": true,
 				"width": 800,

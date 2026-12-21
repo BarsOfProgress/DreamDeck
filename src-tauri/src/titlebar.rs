@@ -3,7 +3,7 @@ use gtk::prelude::*;
 /// A client-side GTK titlebar keeps compositor move, resize and window menu gestures.
 pub fn install(window: &gtk::ApplicationWindow, caption: &str) -> Result<(), gtk::glib::Error> {
 	let bar = gtk::HeaderBar::new();
-	bar.set_widget_name("dreamdeck-header");
+	bar.set_widget_name("gridlock-header");
 	bar.set_has_subtitle(false);
 	bar.set_spacing(2);
 	for control in [Control::Close, Control::Maximize, Control::Minimize] {
@@ -16,7 +16,7 @@ pub fn install(window: &gtk::ApplicationWindow, caption: &str) -> Result<(), gtk
 	mark.set_valign(gtk::Align::Center);
 	let loader = gtk::gdk_pixbuf::PixbufLoader::new();
 	loader.set_size(36, 36);
-	loader.write(include_bytes!("../icons/dreamdeck.svg"))?;
+	loader.write(include_bytes!("../icons/gridlock.svg"))?;
 	loader.close()?;
 	if let Some(logo) = loader.pixbuf() {
 		mark.connect_draw(move |_, cr| {

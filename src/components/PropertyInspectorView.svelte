@@ -23,7 +23,7 @@
 
 	function themeInspector(instance: ActionInstance, name: string) {
 		if (instance.action.plugin !== "com.amansprojects.starterpack.sdPlugin") return;
-		iframes[instance.context]?.contentWindow?.postMessage({ event: "dreamdeckTheme", palette: themes[name] }, getWebserverUrl());
+		iframes[instance.context]?.contentWindow?.postMessage({ event: "gridlockTheme", palette: themes[name] }, getWebserverUrl());
 	}
 
 	async function iframeOnLoad(event: Event, instance: ActionInstance) {

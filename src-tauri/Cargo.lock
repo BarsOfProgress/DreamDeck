@@ -1421,55 +1421,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "dreamdeck"
-version = "2.14.3"
-dependencies = [
- "active-win-pos-rs",
- "anyhow",
- "auto-launch",
- "base64 0.22.1",
- "built",
- "chrono",
- "dashmap",
- "elgato-streamdeck",
- "fix-path-env",
- "font-loader",
- "futures",
- "gtk",
- "hidapi",
- "image",
- "json-patch",
- "libc",
- "log",
- "log-panics",
- "open",
- "os_info",
- "path-slash",
- "psp",
- "reqwest 0.13.1",
- "semver",
- "serde",
- "serde-inline-default",
- "serde_json",
- "serde_with",
- "streamdeck-strip-render",
- "sysinfo",
- "tauri",
- "tauri-build",
- "tauri-plugin-cors-fetch",
- "tauri-plugin-deep-link",
- "tauri-plugin-dialog",
- "tauri-plugin-log",
- "tauri-plugin-single-instance",
- "tiny_http",
- "tokio",
- "tokio-tungstenite",
- "urlencoding",
- "windows-sys 0.61.2",
- "zip",
-]
-
-[[package]]
 name = "dtoa"
 version = "1.0.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2215,6 +2166,55 @@ dependencies = [
  "glib-sys",
  "libc",
  "system-deps",
+]
+
+[[package]]
+name = "gridlock"
+version = "2.14.3"
+dependencies = [
+ "active-win-pos-rs",
+ "anyhow",
+ "auto-launch",
+ "base64 0.22.1",
+ "built",
+ "chrono",
+ "dashmap",
+ "elgato-streamdeck",
+ "fix-path-env",
+ "font-loader",
+ "futures",
+ "gtk",
+ "hidapi",
+ "image",
+ "json-patch",
+ "libc",
+ "log",
+ "log-panics",
+ "open",
+ "os_info",
+ "path-slash",
+ "psp",
+ "reqwest 0.13.1",
+ "semver",
+ "serde",
+ "serde-inline-default",
+ "serde_json",
+ "serde_with",
+ "streamdeck-strip-render",
+ "sysinfo",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-cors-fetch",
+ "tauri-plugin-deep-link",
+ "tauri-plugin-dialog",
+ "tauri-plugin-log",
+ "tauri-plugin-single-instance",
+ "tiny_http",
+ "tokio",
+ "tokio-tungstenite",
+ "urlencoding",
+ "windows-sys 0.61.2",
+ "zip",
 ]
 
 [[package]]

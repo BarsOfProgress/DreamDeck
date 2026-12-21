@@ -231,7 +231,7 @@ If you have already donated, thank you so much for your support!"#,
 			let menu = MenuBuilder::new(app).items(&[&label, &separator, &show, &hide, &separator, &restart, &quit]).build()?;
 			#[cfg(target_os = "linux")]
 			gtk::glib::set_application_name(PRODUCT_NAME);
-			let _tray = TrayIconBuilder::with_id("DreamDeck")
+			let _tray = TrayIconBuilder::with_id("Gridlock")
 				.menu(&menu)
 				.icon(tauri::include_image!("icons/tray.png"))
 				.tooltip(PRODUCT_NAME)
@@ -306,7 +306,7 @@ If you have already donated, thank you so much for your support!"#,
 			tauri_plugin_log::Builder::default()
 				.targets([Target::new(TargetKind::LogDir { file_name: None }), Target::new(TargetKind::Stdout)])
 				.level(log::LevelFilter::Info)
-				.level_for("dreamdeck", log::LevelFilter::Debug)
+				.level_for("gridlock", log::LevelFilter::Debug)
 				.build(),
 		)
 		.plugin(tauri_plugin_cors_fetch::init())

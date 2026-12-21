@@ -28,7 +28,7 @@
 		},
 		"publisher": "Aman Khanna (nekename)",
 		"shortDescription": "Use stream controllers",
-		"longDescription": "DreamDeck is a desktop application for using stream controller devices like the Elgato Stream Deck. DreamDeck supports plugins made for the original Stream Deck SDK, allowing many plugins made for the Elgato software ecosystem to be used.",
+		"longDescription": "Gridlock is a desktop application for using stream controller devices like the Elgato Stream Deck. Gridlock supports plugins made for the original Stream Deck SDK, allowing many plugins made for the Elgato software ecosystem to be used.",
 		"category": "Productivity",
 		"icon": ["icons/icon.png", "icons/icon.icns", "icons/icon.ico"],
 		"macOS": {
@@ -36,8 +36,8 @@
 			"signingIdentity": "-"
 		}
 	},
-	"productName": "DreamDeck",
-	"mainBinaryName": "dreamdeck",
+	"productName": "Gridlock",
+	"mainBinaryName": "gridlock",
 	"identifier": "opendeck",
 	"plugins": {
 		"deep-link": {
@@ -49,7 +49,7 @@
 	"app": {
 		"windows": [
 			{
-				"title": "DreamDeck",
+				"title": "Gridlock",
 				"fullscreen": false,
 				"resizable": true,
 				"width": 840,

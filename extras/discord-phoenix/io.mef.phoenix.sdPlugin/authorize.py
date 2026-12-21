@@ -46,7 +46,7 @@ def submit_form(*_):
     threading.Thread(target=connect, args=(app_id, password), daemon=True).start()
 
 
-window = Gtk.Window(title='DreamDeck · Discord Phoenix')
+window = Gtk.Window(title='Gridlock · Discord Phoenix')
 window.connect('destroy', Gtk.main_quit)
 window.set_border_width(22)
 box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -61,7 +61,7 @@ for label, entry in [('Discord application ID', client), ('Client secret', secre
     fields.add(entry)
 fields.add(Gtk.LinkButton.new_with_label('https://discord.com/developers/applications',
                                          'Open Discord Developer Portal'))
-status = Gtk.Label(label='DreamDeck stores your credentials in the desktop keyring.',
+status = Gtk.Label(label='Gridlock stores your credentials in the desktop keyring.',
                    wrap=True, xalign=0, width_chars=44, max_width_chars=44)
 box.add(status)
 submit = Gtk.Button(label='Authorise in Phoenix')

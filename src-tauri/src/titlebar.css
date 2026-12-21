@@ -1,4 +1,4 @@
-#dreamdeck-header {
+#gridlock-header {
 	min-height: 34px;
 	padding: 0 5px;
 	background: @header;
@@ -8,10 +8,10 @@
 	box-shadow: none;
 	text-shadow: none;
 }
-#dreamdeck-header label {
+#gridlock-header label {
 	font: bold 14px "Inter", "Noto Sans", sans-serif;
 }
-#dreamdeck-header button.deck-control {
+#gridlock-header button.deck-control {
 	min-width: 32px;
 	min-height: 26px;
 	margin: 0;
@@ -23,11 +23,11 @@
 	color: @foreground;
 	-gtk-icon-shadow: none;
 }
-#dreamdeck-header button.deck-control:hover {
+#gridlock-header button.deck-control:hover {
 	background: @hover;
 	color: @foreground;
 }
-#dreamdeck-header button.deck-close:hover {
+#gridlock-header button.deck-close:hover {
 	background: #b44343;
 	color: white;
 }

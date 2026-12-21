@@ -1,9 +1,9 @@
 {
-	"productName": "dreamdeck",
+	"productName": "gridlock",
 	"app": {
 		"windows": [
 			{
-				"title": "DreamDeck",
+				"title": "Gridlock",
 				"fullscreen": false,
 				"resizable": true,
 				"width": 840,
