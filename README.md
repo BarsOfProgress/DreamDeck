@@ -31,7 +31,7 @@ DreamDeck is an independent fork of **[OpenDeck](https://github.com/nekename/Ope
 | 🟡 Startup | Launch with the `dreamdeck` executable. Start at login and Start minimized are separate preferences. |
 | 🩷 Settings | General, Device and Advanced group related controls. Usage reporting has been removed. Existing image rotations still apply, with no rotation slider in Settings. |
 
-OpenDeck's Rust backend, profiles, Stream Deck SDK and OpenAction plugin support, and embedded HTML property inspectors remain in place. Third-party plugins are distributed separately.
+OpenDeck's Rust backend, profiles, Stream Deck SDK and OpenAction plugin support, and embedded HTML property inspectors remain in place. The optional [Discord Phoenix plugin](extras/discord-phoenix) adds mute, deafen, camera, screen sharing and a searchable soundboard on Linux.
 
 | Key editor · Graphite | Advanced settings · Porcelain |
 |:---:|:---:|
