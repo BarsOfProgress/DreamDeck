@@ -12,7 +12,7 @@ cp static/cube.png "$plugin/icon.png"
 cat > "$XDG_CONFIG_HOME/opendeck/settings.json" <<'JSON'
 {"autolaunch":false,"background":false,"brightness":50,"developer":false,"disableelgato":true,
  "language":"en","rotation":0,"separatewine":false,"sleep_timeout_minutes":0,
- "sleep_when_computer_locked":false,"statistics":false,"updatecheck":false,"version":"2.14.3"}
+ "sleep_when_computer_locked":false,"updatecheck":false,"version":"2.14.3"}
 JSON
 python3 - "$plugin/manifest.json" "${1:-0}" <<'PY'
 import json, sys

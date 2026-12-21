@@ -10,7 +10,6 @@ export type Settings = {
 	autolaunch: boolean;
 	start_minimized: boolean;
 	updatecheck: boolean;
-	statistics: boolean;
 	separatewine: boolean;
 	developer: boolean;
 	disableelgato: boolean;

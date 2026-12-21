@@ -139,7 +139,6 @@ pub struct Settings {
 	pub autolaunch: bool,
 	pub start_minimized: bool,
 	pub updatecheck: bool,
-	pub statistics: bool,
 	pub separatewine: bool,
 	pub developer: bool,
 	pub disableelgato: bool,
@@ -160,8 +159,6 @@ impl Default for Settings {
 			// Previous releases always added --hide to login shortcuts.
 			start_minimized: true,
 			updatecheck: option_env!("OPENDECK_DISABLE_UPDATE_CHECK").is_none() && !is_flatpak(),
-			// Consent is given by the user on install so it is OK to have the default be `true`
-			statistics: true,
 			separatewine: false,
 			developer: false,
 			disableelgato: false,

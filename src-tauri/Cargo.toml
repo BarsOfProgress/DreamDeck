@@ -37,7 +37,6 @@ tauri-plugin-cors-fetch = "4.2"
 tauri-plugin-single-instance = { version = "2.4", features = ["deep-link"] }
 tauri-plugin-dialog = "2.6"
 tauri-plugin-deep-link = "2.4"
-tauri-plugin-aptabase = "1.0"
 serde-inline-default = "1.0"
 serde_with = "3.16"
 json-patch = "4.1"
