@@ -53,7 +53,7 @@ The plugin handles its own Discord authorisation and stores credentials in the L
 Install [Rust](https://rustup.rs/), [Deno](https://deno.com/), the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/), and development packages for libudev and D-Bus.
 
 ```sh
-git clone https://github.com/BarsOfProgress/DreamDeck.git Gridlock
+git clone https://github.com/BarsOfProgress/Gridlock.git
 cd Gridlock
 deno install
 deno task check
