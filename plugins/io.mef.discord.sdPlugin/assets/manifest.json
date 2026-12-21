@@ -1,0 +1,384 @@
+{
+  "Name": "Gridlock Discord",
+  "Author": "mef",
+  "Category": "Gridlock Discord",
+  "Description": "Native Discord controls for Gridlock on Linux",
+  "Version": "0.2.2",
+  "Icon": "icons/plugin",
+  "OS": [
+    {
+      "Platform": "linux"
+    }
+  ],
+  "CodePathLin": "x86_64-unknown-linux-gnu/bin/gridlock-discord",
+  "CodePaths": {
+    "x86_64-unknown-linux-gnu": "x86_64-unknown-linux-gnu/bin/gridlock-discord"
+  },
+  "Actions": [
+    {
+      "Name": "Mute",
+      "Tooltip": "Mute · Discord",
+      "UUID": "io.mef.discord.mute",
+      "Icon": "icons/mute0",
+      "States": [
+        {
+          "Image": "icons/mute0"
+        },
+        {
+          "Image": "icons/mute1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Deafen",
+      "Tooltip": "Deafen · Discord",
+      "UUID": "io.mef.discord.deaf",
+      "Icon": "icons/deaf0",
+      "States": [
+        {
+          "Image": "icons/deaf0"
+        },
+        {
+          "Image": "icons/deaf1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Push to Talk",
+      "Tooltip": "Push to Talk · Discord",
+      "UUID": "io.mef.discord.talk",
+      "Icon": "icons/talk0",
+      "States": [
+        {
+          "Image": "icons/talk0"
+        },
+        {
+          "Image": "icons/talk1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Push to Mute",
+      "Tooltip": "Push to Mute · Discord",
+      "UUID": "io.mef.discord.quiet",
+      "Icon": "icons/quiet0",
+      "States": [
+        {
+          "Image": "icons/quiet0"
+        },
+        {
+          "Image": "icons/quiet1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Voice Input Mode",
+      "Tooltip": "Voice Input Mode · Discord",
+      "UUID": "io.mef.discord.mode",
+      "Icon": "icons/mode0",
+      "States": [
+        {
+          "Image": "icons/mode0"
+        },
+        {
+          "Image": "icons/mode1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Voice Channel",
+      "Tooltip": "Voice Channel · Discord",
+      "UUID": "io.mef.discord.voice",
+      "Icon": "icons/voice0",
+      "States": [
+        {
+          "Image": "icons/voice0",
+          "TitleAlignment": "bottom",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        },
+        {
+          "Image": "icons/voice1",
+          "TitleAlignment": "bottom",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Text Channel",
+      "Tooltip": "Text Channel · Discord",
+      "UUID": "io.mef.discord.text",
+      "Icon": "icons/text0",
+      "States": [
+        {
+          "Image": "icons/text0"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Server",
+      "Tooltip": "Server · Discord",
+      "UUID": "io.mef.discord.server",
+      "Icon": "icons/server0",
+      "States": [
+        {
+          "Image": "icons/server0"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Camera",
+      "Tooltip": "Camera · Discord",
+      "UUID": "io.mef.discord.video",
+      "Icon": "icons/video0",
+      "States": [
+        {
+          "Image": "icons/video0"
+        },
+        {
+          "Image": "icons/video1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Screen Share",
+      "Tooltip": "Screen Share · Discord",
+      "UUID": "io.mef.discord.share",
+      "Icon": "icons/share0",
+      "States": [
+        {
+          "Image": "icons/share0"
+        },
+        {
+          "Image": "icons/share1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Soundboard",
+      "Tooltip": "Soundboard · Discord",
+      "UUID": "io.mef.discord.sound",
+      "Icon": "icons/sound0",
+      "States": [
+        {
+          "Image": "icons/sound0"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Volume",
+      "Tooltip": "Volume · Discord",
+      "UUID": "io.mef.discord.volume",
+      "Icon": "icons/volume0",
+      "States": [
+        {
+          "Image": "icons/volume0",
+          "TitleAlignment": "bottom",
+          "FontSize": 15,
+          "FontStyle": "Bold"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "Encoder": {
+        "Icon": "icons/volume0",
+        "TriggerDescription": {
+          "Rotate": "Adjust volume",
+          "Push": "Mute or deafen"
+        }
+      }
+    },
+    {
+      "Name": "User Volume",
+      "Tooltip": "User Volume · Discord",
+      "UUID": "io.mef.discord.user",
+      "Icon": "icons/user0",
+      "States": [
+        {
+          "Image": "icons/user0",
+          "TitleAlignment": "bottom",
+          "FontSize": 15,
+          "FontStyle": "Bold"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "Encoder": {
+        "Icon": "icons/user0",
+        "TriggerDescription": {
+          "Rotate": "Adjust volume",
+          "Push": "Mute or deafen"
+        }
+      }
+    },
+    {
+      "Name": "Set Audio Device",
+      "Tooltip": "Set Audio Device · Discord",
+      "UUID": "io.mef.discord.device",
+      "Icon": "icons/device0",
+      "States": [
+        {
+          "Image": "icons/device0"
+        },
+        {
+          "Image": "icons/device1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Recent Notifications",
+      "Tooltip": "Recent Notifications · Discord",
+      "UUID": "io.mef.discord.alerts",
+      "Icon": "icons/alerts0",
+      "States": [
+        {
+          "Image": "icons/alerts0",
+          "TitleAlignment": "bottom",
+          "FontSize": 15,
+          "FontStyle": "Bold"
+        },
+        {
+          "Image": "icons/alerts1",
+          "TitleAlignment": "bottom",
+          "FontSize": 15,
+          "FontStyle": "Bold"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Server Stats",
+      "Tooltip": "Server Stats · Discord",
+      "UUID": "io.mef.discord.stats",
+      "Icon": "icons/stats0",
+      "States": [
+        {
+          "Image": "icons/stats0",
+          "TitleAlignment": "bottom",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        },
+        {
+          "Image": "icons/stats1",
+          "TitleAlignment": "bottom",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Discord Popups · Plasma",
+      "Tooltip": "Discord Popups · Plasma · Discord",
+      "UUID": "io.mef.discord.notifications",
+      "Icon": "icons/notifications0",
+      "States": [
+        {
+          "Image": "icons/notifications0"
+        },
+        {
+          "Image": "icons/notifications1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}

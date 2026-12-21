@@ -3,18 +3,18 @@
   <h1>Gridlock</h1>
   <p><strong>A Stream Deck controller for Linux, designed for KDE Plasma on Wayland.</strong></p>
   <p>
-    <a href="#discord-phoenix"><img alt="Discord Phoenix supported" src="https://img.shields.io/badge/Discord%20Phoenix-supported-5865F2?style=flat-square"></a>
+    <a href="#gridlock-discord"><img alt="Gridlock Discord" src="https://img.shields.io/badge/Gridlock%20Discord-Linux-5865F2?style=flat-square"></a>
     <img alt="50 themes" src="https://img.shields.io/badge/themes-50-a78bfa?style=flat-square">
     <img alt="KDE Plasma" src="https://img.shields.io/badge/KDE-Plasma-38bdf8?style=flat-square">
     <img alt="Rust and Tauri" src="https://img.shields.io/badge/Rust-Tauri-fb923c?style=flat-square">
     <a href="LICENSE.md"><img alt="GPL version 3 or later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-34d399?style=flat-square"></a>
   </p>
-  <p><a href="#discord-phoenix">Discord Phoenix</a> · <a href="#whats-different">What's different</a> · <a href="#build-on-linux">Build on Linux</a> · <a href="#credits-and-licence">Credits and licence</a></p>
+  <p><a href="#gridlock-discord">Gridlock Discord</a> · <a href="#whats-different">What's different</a> · <a href="#build-on-linux">Build on Linux</a> · <a href="#credits-and-licence">Credits and licence</a></p>
 </div>
 
 Gridlock is an independent fork of **[OpenDeck](https://github.com/nekename/OpenDeck)** by **Aman Khanna (nekename) and contributors**. Drag actions onto your deck, customise keys and switch profiles as you move between apps.
 
-**Gridlock supports Discord Phoenix on Linux** through the [optional plugin included in this repository](extras/discord-phoenix).
+[Gridlock Discord](#gridlock-discord) provides 17 actions for Discord and Discord Phoenix on x86-64 Linux.
 
 > **Modification notice** — BarsOfProgress modified OpenDeck on 18–21 December 2026. Gridlock is distributed under the [GNU GPL version 3 or later](LICENSE.md).
 
@@ -40,17 +40,17 @@ OpenDeck's Rust backend, profiles, Stream Deck SDK and OpenAction plugin support
 |:---:|:---:|
 | ![Run Command key artwork and text controls](.github/readme/gridlock/editor.png) | ![Plugin options and configuration backup tools](.github/readme/gridlock/settings.png) |
 
-## Discord Phoenix
+## Gridlock Discord
 
-Control **mute, deafen, camera and screen sharing** from your deck. Assign a **Phoenix Soundboard** key, search by sound or server, and pick a sound to play with one press.
+Gridlock bundles one native Rust Discord plugin on x86-64 Linux. Use it with Discord or Discord Phoenix, one client at a time. Assign keys for calls, channels, camera, sharing and soundboard playback, or turn a dial to adjust volume. Client support varies.
 
-The plugin handles its own Discord authorisation and stores credentials in the Linux desktop keyring. You can use it without installing the original Discord plugin.
+[Set up Gridlock Discord and authorise your application](plugins/io.mef.discord.sdPlugin#install-and-authorize) · [Action coverage](plugins/io.mef.discord.sdPlugin#action-coverage)
 
-[Install Discord Phoenix v0.2.1](extras/discord-phoenix#setup) · [Authorise your application](extras/discord-phoenix#authorise-discord-phoenix)
+If you installed the old standalone Phoenix plugin, back up your profiles and replace its keys with Gridlock Discord actions before removing it. Gridlock drops keys whose plugin is missing.
 
 ## Build on Linux
 
-Install [Rust](https://rustup.rs/), [Deno](https://deno.com/), the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/), and development packages for libudev and D-Bus.
+Install [Rust](https://rustup.rs/), [Deno](https://deno.com/), the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/), and development packages for libudev and D-Bus. The x86-64 Linux Discord plugin build also needs Python 3, pkg-config and OpenSSL headers.
 
 ```sh
 git clone https://github.com/BarsOfProgress/Gridlock.git
