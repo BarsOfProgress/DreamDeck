@@ -1,122 +1,64 @@
-# OpenDeck
+<div align="center">
+  <img src="src-tauri/icons/dreamdeck.svg" width="88" alt="">
+  <h1>DreamDeck</h1>
+  <p><strong>A Stream Deck controller for Linux, designed for KDE Plasma on Wayland.</strong></p>
+  <p>
+    <img alt="50 themes" src="https://img.shields.io/badge/themes-50-a78bfa?style=flat-square">
+    <img alt="KDE Plasma" src="https://img.shields.io/badge/KDE-Plasma-38bdf8?style=flat-square">
+    <img alt="Rust and Tauri" src="https://img.shields.io/badge/Rust-Tauri-fb923c?style=flat-square">
+    <a href="LICENSE.md"><img alt="GPL version 3 or later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-34d399?style=flat-square"></a>
+  </p>
+  <p><a href="#whats-different">What's different</a> · <a href="#build-on-linux">Build on Linux</a> · <a href="#credits-and-licence">Credits and licence</a></p>
+</div>
 
-Linux software for your Elgato Stream Deck
+DreamDeck is an independent fork of **[OpenDeck](https://github.com/nekename/OpenDeck)** by **Aman Khanna (nekename) and contributors**. Drag actions onto your deck, customise keys and switch profiles as you move between apps.
 
-![Main menu](.github/readme/mainmenu.png)
-[More screenshots](#showcase)
+> **Modification notice** — BarsOfProgress modified OpenDeck on 18–21 December 2026. DreamDeck is distributed under the [GNU GPL version 3 or later](LICENSE.md).
 
-OpenDeck is a desktop application for using stream controller devices like the Elgato Stream Deck on Linux, Windows, and macOS. OpenDeck supports plugins made for the original Stream Deck SDK, allowing many plugins made for the Elgato software ecosystem to be used, or the [OpenAction](https://openaction.amankhanna.me/) API.
+<div align="center">
+  <img src=".github/readme/dreamdeck/themes.png" width="620" alt="DreamDeck theme picker with Dracula selected and previews of dark, OLED and light palettes">
+  <p><em>Choose a palette in Settings → General → Theme. Changes appear immediately.</em></p>
+</div>
 
-Only Elgato hardware is officially supported, but plugins are available for support for other hardware vendors.
+## What's different
 
-> [!TIP]
-> No Stream Deck in front of you? Use OpenDeck with [Tacto](https://tacto.live/) to turn any smartphone into one!
+| | DreamDeck changes |
+|---|---|
+| 🟣 Workspace | The device grid scales with the window. Drag the divider to give the property inspector more room. |
+| 🔵 Action library | Plugin groups start collapsed. Colour icons help identify plugins, and search reveals matching actions. |
+| 🟠 Key editing | Framed keys, smaller drag previews and a centred editor keep artwork and text controls together. |
+| 🟢 Appearance | Choose from 25 dark and 25 light themes, including OLED. The desktop uses Inter, a custom Linux title bar and a monochrome tray icon. |
+| 🟡 Startup | Launch with the `dreamdeck` executable. Start at login and Start minimized are separate preferences. |
+| 🩷 Settings | General, Device and Advanced group related controls. Usage reporting has been removed. Existing image rotations still apply, with no rotation slider in Settings. |
 
-If you would like to support development of OpenDeck, consider sponsoring me on [GitHub Sponsors](https://github.com/sponsors/nekename), [Ko-fi](https://ko-fi.com/nekename) or [Liberapay](https://liberapay.com/nekename)! Considering that the power of your Stream Deck comes from the software you use with it, just $5 (only 2.5% of the cost of a Stream Deck+) goes a long way.
+OpenDeck's Rust backend, profiles, Stream Deck SDK and OpenAction plugin support, and embedded HTML property inspectors remain in place. Third-party plugins are distributed separately.
 
-Special thanks go to the developers of [Tauri](https://github.com/tauri-apps/tauri), the [elgato-streamdeck](https://github.com/OpenActionAPI/rust-elgato-streamdeck) Rust library, and [Phosphor Icons](https://phosphoricons.com/).
+| Key editor · Graphite | Advanced settings · Porcelain |
+|:---:|:---:|
+| ![Run Command key artwork and text controls](.github/readme/dreamdeck/editor.png) | ![Plugin options and configuration backup tools](.github/readme/dreamdeck/settings.png) |
 
-### Why use OpenDeck?
+## Build on Linux
 
-- **Stream Deck plugins**: OpenDeck supports the majority of the Stream Deck plugins that users of the Elgato ecosystem are already familiar with, unlike other third-party softwares which are much more limited (e.g. streamdeck-ui, StreamController, Boatswain etc).
-- **Cross-platform**: OpenDeck supports Linux alongside Windows and macOS. macOS users also benefit from switching from the first-party Elgato software as OpenDeck can run plugins only built for Windows on Linux and macOS thanks to Wine. Additionally, profile files are easily moveable between platforms with no changes to them necessary.
-- **Feature-packed**: From Multi Actions and Toggle Actions to switching profiles when you switch apps and brightness control, OpenDeck has all the features you'd expect from stream controller software.
-- **Open source**: OpenDeck source code is licensed under the GNU General Public License, allowing anyone to view it and improve it for feature, stability, privacy or security reasons. [Most plugins are open-source, too.](https://marketplace.rivul.us/)
-- **Written in Rust**: The Rust programming language, which OpenDeck is built with alongside TypeScript, is known for its performance, safety and resulting code quality.
+Install [Rust](https://rustup.rs/), [Deno](https://deno.com/), the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/), and development packages for libudev and D-Bus.
 
-## Installation
+```sh
+git clone https://github.com/BarsOfProgress/DreamDeck.git
+cd DreamDeck
+deno install
+deno task check
+deno task build
+(cd src-tauri && CARGO_TARGET_DIR=target cargo build --release --locked --features custom-protocol)
+./src-tauri/target/release/dreamdeck
+```
 
-### Linux
+**Moving from OpenDeck?** Back up your configuration and quit OpenDeck before launching DreamDeck. They share the OpenDeck configuration directory. The inherited `install_opendeck.sh` script installs upstream OpenDeck.
 
-> [!TIP]
-> If you're using a Debian, Ubuntu, Fedora, Fedora Atomic, openSUSE or Arch-based distribution, you can try the automated installation script:
->
-> ```bash
-> curl -sSL https://raw.githubusercontent.com/nekename/OpenDeck/main/install_opendeck.sh | bash
-> ```
->
-> The script installs OpenDeck from a released .deb or .rpm file, the AUR, or Flathub, appropriately, and also installs and reloads the appropriate udev subsystem rules. Additionally, you can choose to install Wine and/or Node.js from your distribution during the process.
+For hardware access, check the [Stream Deck udev rules](src-tauri/bundle/40-streamdeck.rules). To explore without hardware, run `bash design/validation/preview.sh` after building. This uses temporary profiles and requires Python 3 and a D-Bus session.
 
-- Download the latest release from [GitHub Releases](https://github.com/nekename/OpenDeck/releases/latest).
-  - You should avoid AppImage releases of OpenDeck as they tend to have problems (you should also just avoid AppImages in general).
-  - For users of Arch-based distributions, there is the `opendeck` package in the `extra` repo for the latest release, as well as the `opendeck-git` AUR package for the latest commit on the `main` branch of this repository.
-- Install OpenDeck using your package manager of choice.
-- Install the appropriate udev subsystem rules from [here](https://raw.githubusercontent.com/OpenActionAPI/rust-elgato-streamdeck/main/40-streamdeck.rules):
-  - If you're using a `.deb` or `.rpm` release artifact, this file should be installed automatically.
-  - Otherwise, download and copy it to the correct location with `sudo cp 40-streamdeck.rules /etc/udev/rules.d/`.
-  - In both cases, you will need to reload your udev subsystem rules with `sudo udevadm control --reload-rules && sudo udevadm trigger`.
-- If you intend to use some compiled plugins that are not compiled for Linux, you will need to have [Wine](https://www.winehq.org/) installed on your system. Some plugins may also depend on Wine Mono (which is sometimes, but not always included, in your distro's packaging of Wine).
+## Credits and licence
 
-> [!NOTE]
-> If Flatpak is your only option, OpenDeck is [available from Flathub](https://flathub.org/apps/me.amankhanna.opendeck). Please note that you still need to install the udev subsystem rules as described above. To use Windows and Node.js plugins, you should have Wine or Node.js, respectively, installed natively (the Wine and Node.js Flatpaks are not supported).
+DreamDeck builds on [OpenDeck at 010bee1](https://github.com/nekename/OpenDeck/tree/010bee1affb28e02ba5bdb961a1785fd680391f8). Thanks to Aman Khanna and the OpenDeck contributors for the device, profile and plugin infrastructure, and to the developers of [Tauri](https://tauri.app/), [rust-elgato-streamdeck](https://github.com/OpenActionAPI/rust-elgato-streamdeck) and [Phosphor Icons](https://phosphoricons.com/).
 
-### Windows
+DreamDeck and its bundled starter plugin are free software under the [GNU General Public License, version 3 or any later version](LICENSE.md), without warranty. The original copyright and licence notices are retained. [Inter](static/fonts/inter/OFL.txt) is copyright © 2016 The Inter Project Authors and distributed under the SIL Open Font License 1.1.
 
-- Download the latest release (`.exe` or `.msi`) from [GitHub Releases](https://github.com/nekename/OpenDeck/releases/latest).
-- Double-click the downloaded file to run the installer.
-
-### macOS
-
-- Download the latest release from [GitHub Releases](https://github.com/nekename/OpenDeck/releases/latest).
-- If you downloaded a `.dmg`, open the downloaded disk image and drag the application inside into your Applications folder; otherwise, extract the `.tar.gz` to your Applications folder.
-- Open the installed application. Note: if you receive a warning about OpenDeck being distributed by an unknown developer, _right-click the app in Finder and then click Open_ to suppress the warning.
-- If you intend to use plugins that are only compiled for Windows, you will need to have [Wine](https://www.winehq.org/) installed on your system.
-
-## Support
-
-### How do I...?
-
-To edit an action's settings, left-click on it to display its _property inspector_. To remove an action, right-click on it and choose "Delete" from the context menu.
-
-To edit an action's appearance, right-click on it and select "Edit" from the context menu. You can then customise the image and text for each of its states. Left-click on the image to choose an image from your filesystem or right-click on the image to reset it to the plugin-provided default.
-
-To select another device, or to switch profiles, use the dropdowns in the top right corner. You can organise profiles into folders by prefixing the profile name with the folder name and a forward slash. You can also configure automatically switching to a profile when a specific application's window is active.
-
-To change other options, open Settings. From here, you can also view information about your version of OpenDeck or open the configuration and log directories. To add or remove plugins, visit the Plugins tab.
-
-### Troubleshooting
-
-- Ensure you are running the latest version of OpenDeck, as well as recent versions of related software (e.g. Spotify or OBS).
-- Check the [FAQ](https://github.com/nekename/OpenDeck/wiki/0.-FAQ) and [GitHub Issues](https://github.com/nekename/OpenDeck/issues) to see if there's a fix for your problem already.
-- Check the OpenDeck log file for any important messages. This file should be included with any support request.
-  - You can also run OpenDeck from the terminal to see the logs directly if it's easier than finding the log file or if the log file is empty or missing details.
-  - For issues with plugins, you can also check the plugin's logs (in the same folder, sometimes as well as a file named `plugin.log` or similar in the plugin's own folder).
-  - The log directory can be opened from the settings page of OpenDeck, or alternatively located manually at the paths below:
-    - Linux: `~/.local/share/opendeck/logs/`
-    - Flatpak: `~/.var/app/me.amankhanna.opendeck/data/opendeck/logs/`
-    - Windows: `%appdata%\opendeck\logs\`
-    - macOS: `~/Library/Logs/opendeck/`
-- When trying to run compiled plugins built for Windows on Linux or macOS, please ensure you have the latest version of Wine (and Wine Mono) installed on your system.
-- If your device isn't showing up, ensure you have the correct permissions to access it (e.g. on Linux, installing udev subsystem rules and restarting your system), and that you have restarted OpenDeck since connecting it.
-
-### Support forums
-
-- [Discord](https://discord.gg/26Nf8rHvaj)
-- [Matrix](https://matrix.to/#/#opendeck:matrix.org)
-- [GitHub Issues](https://github.com/nekename/OpenDeck/issues)
-
-### Building from source / contributing
-
-> [!TIP]
-> The development guide for agents present in [AGENTS.md](AGENTS.md) also serves as a useful introduction to the codebase for humans.
-
-You'll need to ensure that all of the [prerequisites for building a Tauri application](https://tauri.app/start/prerequisites) are satisfied to build OpenDeck, as well as making sure that [Deno](https://deno.com/) is installed. On Linux, you'll also need `libudev` and `libdbus` installed for your distribution. After running `deno install`, you can use `deno task tauri dev` and `deno task tauri build` to work with OpenDeck.
-
-Before each commit, please ensure that all of the following are completed:
-
-1. Rust code has been linted using `cargo clippy` and it discovers no violations
-2. Rust code has been formatted using `cargo fmt`
-3. TypeScript code has been checked using `deno check` and linted using `deno lint` and they discover no violations
-4. Svelte code has been linted using `deno task check` and it discovers no violations
-5. Frontend code has been formatted using `deno task format`
-
-When submitting contributions, please adhere to the [Conventional Commits specification](https://conventionalcommits.org/) for commit messages. You will also need to [sign your commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits). Feel free to reach out on the support channels above for guidance when contributing!
-
-OpenDeck is licensed under the GNU General Public License version 3.0 or later. For more details, see the LICENSE.md file.
-
-## Showcase
-
-![Main menu](.github/readme/mainmenu.png)
-![Multi action](.github/readme/multiaction.png)
-![Plugins](.github/readme/plugins.png)
-![Profiles](.github/readme/profiles.png)
+DreamDeck is independently maintained and is unaffiliated with Elgato.
