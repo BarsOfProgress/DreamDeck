@@ -3,15 +3,18 @@
   <h1>DreamDeck</h1>
   <p><strong>A Stream Deck controller for Linux, designed for KDE Plasma on Wayland.</strong></p>
   <p>
+    <a href="#discord-phoenix"><img alt="Discord Phoenix supported" src="https://img.shields.io/badge/Discord%20Phoenix-supported-5865F2?style=flat-square"></a>
     <img alt="50 themes" src="https://img.shields.io/badge/themes-50-a78bfa?style=flat-square">
     <img alt="KDE Plasma" src="https://img.shields.io/badge/KDE-Plasma-38bdf8?style=flat-square">
     <img alt="Rust and Tauri" src="https://img.shields.io/badge/Rust-Tauri-fb923c?style=flat-square">
     <a href="LICENSE.md"><img alt="GPL version 3 or later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-34d399?style=flat-square"></a>
   </p>
-  <p><a href="#whats-different">What's different</a> · <a href="#build-on-linux">Build on Linux</a> · <a href="#credits-and-licence">Credits and licence</a></p>
+  <p><a href="#discord-phoenix">Discord Phoenix</a> · <a href="#whats-different">What's different</a> · <a href="#build-on-linux">Build on Linux</a> · <a href="#credits-and-licence">Credits and licence</a></p>
 </div>
 
 DreamDeck is an independent fork of **[OpenDeck](https://github.com/nekename/OpenDeck)** by **Aman Khanna (nekename) and contributors**. Drag actions onto your deck, customise keys and switch profiles as you move between apps.
+
+**DreamDeck supports Discord Phoenix on Linux** through the [optional plugin included in this repository](extras/discord-phoenix).
 
 > **Modification notice** — BarsOfProgress modified OpenDeck on 18–21 December 2026. DreamDeck is distributed under the [GNU GPL version 3 or later](LICENSE.md).
 
@@ -31,11 +34,19 @@ DreamDeck is an independent fork of **[OpenDeck](https://github.com/nekename/Ope
 | 🟡 Startup | Launch with the `dreamdeck` executable. Start at login and Start minimized are separate preferences. |
 | 🩷 Settings | General, Device and Advanced group related controls. Usage reporting has been removed. Existing image rotations still apply, with no rotation slider in Settings. |
 
-OpenDeck's Rust backend, profiles, Stream Deck SDK and OpenAction plugin support, and embedded HTML property inspectors remain in place. The optional [Discord Phoenix plugin](extras/discord-phoenix) adds mute, deafen, camera, screen sharing and a searchable soundboard on Linux.
+OpenDeck's Rust backend, profiles, Stream Deck SDK and OpenAction plugin support, and embedded HTML property inspectors remain in place.
 
 | Key editor · Graphite | Advanced settings · Porcelain |
 |:---:|:---:|
 | ![Run Command key artwork and text controls](.github/readme/dreamdeck/editor.png) | ![Plugin options and configuration backup tools](.github/readme/dreamdeck/settings.png) |
+
+## Discord Phoenix
+
+Control **mute, deafen, camera and screen sharing** from your deck. Assign a **Phoenix Soundboard** key, search by sound or server, and pick a sound to play with one press.
+
+The plugin handles its own Discord authorisation and stores credentials in the Linux desktop keyring. You can use it without installing the original Discord plugin.
+
+[Install Discord Phoenix v0.2.1](extras/discord-phoenix#setup) · [Authorise your application](extras/discord-phoenix#authorise-discord-phoenix)
 
 ## Build on Linux
 
