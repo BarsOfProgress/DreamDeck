@@ -14,6 +14,7 @@
 	import MagnifyingGlass from "phosphor-svelte/lib/MagnifyingGlass";
 
 	import { t } from "$lib/i18n";
+	import { actionPreview } from "$lib/dragPreview";
 	import { getWebserverUrl } from "$lib/ports";
 	import { copiedItem } from "$lib/propertyInspector";
 	import { localisations } from "$lib/settings";
@@ -153,6 +154,7 @@
 								if (!event.dataTransfer) return;
 								event.dataTransfer.effectAllowed = "copy";
 								event.dataTransfer.setData("action", JSON.stringify(action));
+								actionPreview(event);
 							}}
 							on:keydown={(event) => {
 								if ((event.ctrlKey || event.metaKey) && event.key == "c") {

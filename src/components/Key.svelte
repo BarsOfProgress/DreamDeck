@@ -11,6 +11,7 @@
 	import InstanceEditor from "./InstanceEditor.svelte";
 
 	import { t } from "$lib/i18n";
+	import { keyPreview } from "$lib/dragPreview";
 	import { copiedItem, inspectedInstance, inspectedParentAction, openContextMenu } from "$lib/propertyInspector";
 	import { CanvasLock, renderImage } from "$lib/rendererHelper";
 	import { settings } from "$lib/settings";
@@ -208,6 +209,7 @@
 		{tabindex}
 		{role}
 		aria-label={accessibleLabel}
+		on:dragstart={keyPreview}
 		on:dragstart
 		on:dragover
 		on:drop

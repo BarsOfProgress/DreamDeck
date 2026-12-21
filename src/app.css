@@ -212,3 +212,24 @@ input[type="color"] {
 	text-overflow: ellipsis;
 	color-scheme: inherit;
 }
+
+.drag-action {
+	display: flex;
+	align-items: center;
+	width: max-content;
+	max-width: 280px;
+	gap: 6px;
+	padding: 5px 9px;
+	border: 1px solid var(--color-neutral-500);
+	border-radius: 6px;
+	background: var(--deck-field);
+	color: var(--deck-text);
+	font-size: 13px;
+	line-height: 16px;
+	overflow-wrap: anywhere;
+}
+.drag-action :is(svg, img) {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
