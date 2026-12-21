@@ -2,7 +2,7 @@
   "Name": "Discord-Phoenix-Deck",
   "Category": "Discord Phoenix",
   "Author": "mef",
-  "Version": "0.2.0",
+  "Version": "0.2.1",
   "Icon": "icon",
   "CodePathLin": "deck.py",
   "Actions": [

@@ -41,6 +41,20 @@ class Authorization(unittest.TestCase):
         exchange.assert_called_once_with('123', 'secret', grant_type='refresh_token', refresh_token='renew')
         self.assertEqual(json.loads(keyring.call_args.args[1]), exchange.return_value)
 
+    @patch.object(auth.urllib.request, 'build_opener')
+    def test_token_request(self, opener):
+        import io
+        transport = opener.return_value.open
+        transport.return_value = io.BytesIO(b'{"access_token":"test"}')
+        auth.exchange('123', 'secret', grant_type='authorization_code', code='approved')
+        request = transport.call_args.args[0]
+        self.assertTrue(request.get_header('User-agent').startswith('DreamDeck ('))
+        self.assertEqual(request.full_url, 'https://discord.com/api/v10/oauth2/token')
+        self.assertEqual(request.get_method(), 'POST')
+        transport.side_effect = auth.urllib.error.HTTPError(request.full_url, 403, '', {}, io.BytesIO())
+        with self.assertRaisesRegex(auth.AuthError, 'HTTP 403'):
+            auth.exchange('123', 'secret', grant_type='refresh_token', refresh_token='test')
+
     @patch.object(deck, 'send')
     def test_status_reply(self, send):
         deck.message(None, json.dumps(dict(event='sendToPlugin',context='key',payload={'account':'status'})))

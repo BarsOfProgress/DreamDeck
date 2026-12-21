@@ -1,4 +1,4 @@
-# Discord Phoenix · 0.2.0
+# Discord Phoenix · 0.2.1
 
 Control Discord Phoenix from DreamDeck on Linux. The five actions cover mute, deafen, camera, screen sharing and soundboard playback. A soundboard key sends one playback request to Phoenix per press.
 

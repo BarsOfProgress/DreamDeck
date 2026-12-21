@@ -41,14 +41,27 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def exchange(client_id, secret, **grant):
     fields = dict(client_id=client_id, client_secret=secret, **grant)
     body = urllib.parse.urlencode(fields).encode()
+    request = urllib.request.Request(
+        'https://discord.com/api/v10/oauth2/token', data=body,
+        headers={'User-Agent': 'DreamDeck (https://github.com/BarsOfProgress/DreamDeck, 0.2.1)',
+                 'Content-Type': 'application/x-www-form-urlencoded'})
     try:
-        with urllib.request.build_opener(NoRedirect).open(
-                'https://discord.com/api/v10/oauth2/token', body, timeout=20) as response:
+        with urllib.request.build_opener(NoRedirect).open(request, timeout=20) as response:
             tokens = json.load(response)
     except urllib.error.HTTPError as e:
+        if e.code == 403:
+            raise AuthError('Discord blocked the token request (HTTP 403). Check your network and plugin version.') from None
         if e.code == 429 or e.code >= 500:
             raise AuthError('Discord is busy. Try again later.') from None
-        raise AuthError('Discord rejected authorisation. Check your app credentials and authorise again.') from None
+        try:
+            error = json.loads(e.read(8192)).get('error')
+        except (ValueError, AttributeError, OSError):
+            error = None
+        if error == 'invalid_client':
+            raise AuthError('Discord rejected the application ID or client secret.') from None
+        if error == 'invalid_grant':
+            raise AuthError('The Discord grant is invalid or expired. Authorise again.') from None
+        raise AuthError(f'Discord could not exchange the token (HTTP {e.code}). Authorise again.') from None
     except (OSError, ValueError):
         raise AuthError('Could not reach Discord. Check your connection.') from None
     return dict(client_id=client_id, secret=secret, access_token=tokens['access_token'],
