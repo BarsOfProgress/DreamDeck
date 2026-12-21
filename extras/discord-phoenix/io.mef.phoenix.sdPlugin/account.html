@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;color-scheme:light dark;font:14px system-ui;background:#23242a;color:#eee}</style>
+<body>
+<script src="account.js"></script>
+<script>
+function connectElgatoStreamDeckSocket(port,context,event,info,json){
+ const socket=new WebSocket('ws://127.0.0.1:'+port)
+ socket.onopen=()=>{
+  socket.send(JSON.stringify({event,uuid:context}))
+  phoenixAccount(socket,context,JSON.parse(json).action)
+ }
+}
+</script>
+</body>

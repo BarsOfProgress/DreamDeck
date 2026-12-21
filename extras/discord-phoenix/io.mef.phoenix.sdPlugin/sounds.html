@@ -32,6 +32,7 @@ p{color:#aaaab7;margin:16px 0}
 <header><input type="search" placeholder="Search sounds or servers" aria-label="Search sounds or servers"><button id="refresh" title="Refresh sounds" aria-label="Refresh sounds">↻</button></header>
 <main><p>Connecting to Phoenix…</p></main>
 <footer><span id="status" role="status"></span></footer>
+<script src="account.js"></script>
 <script>
 function connectElgatoStreamDeckSocket(port,context,event,info,json){
  const socket=new WebSocket('ws://127.0.0.1:'+port),key=JSON.parse(json)
@@ -100,11 +101,12 @@ function connectElgatoStreamDeckSocket(port,context,event,info,json){
   timer=setTimeout(()=>{if(++attempt<12)request();else status.textContent='Check Phoenix and refresh.'},5000)
  }
  search.oninput=()=>{render();main.scrollTop=0}
- socket.onopen=()=>{send({event,uuid:context});request()}
+ socket.onopen=()=>{send({event,uuid:context});phoenixAccount(socket,context,key.action);request()}
  el('#refresh').onclick=()=>{attempt=0;request(true)}
  socket.onclose=()=>{clearTimeout(timer);status.textContent='Reopen this key.'}
  socket.onmessage=e=>{
   const payload=JSON.parse(e.data).payload
+  if(payload?.accountStatus && payload.connected && !data && attempt>=12){attempt=0;request()}
   if(!Array.isArray(payload?.sounds))return
   clearTimeout(timer);data=payload;render()
  }

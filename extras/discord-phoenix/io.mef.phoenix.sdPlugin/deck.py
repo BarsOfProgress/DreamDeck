@@ -2,11 +2,9 @@
 import json, os, socket, struct, sys, threading, queue, time, uuid
 from pathlib import Path
 import websocket
-import artwork, catalog
+import artwork, catalog, phoenix_auth, subprocess
 
 home = Path.home()
-config = Path(os.getenv('XDG_CONFIG_HOME',home/'.config'))/'opendeck'
-settings = config/'settings/me.amankhanna.oadiscord.sdPlugin.json'
 phoenix = home/'Documents/Phoenix/bin/discord-phoenix'
 keys = {}
 jobs = queue.Queue(32)
@@ -15,6 +13,29 @@ notify.setblocking(False)
 ready = threading.Event()
 stop = threading.Event()
 voice = {}
+status = 'Connecting to Discord Phoenix…'
+dialog = None
+retry = threading.Event()
+
+
+def account(context, command):
+    global dialog
+    pending = dialog is not None and dialog.poll() is None
+    if command == 'authorise' and not ready.is_set() and not pending:
+        try:
+            dialog = subprocess.Popen([sys.executable, str(Path(__file__).with_name('authorize.py'))])
+            pending = True
+            def wait_for_window(process):
+                process.wait()
+                retry.set()
+            threading.Thread(target=wait_for_window, args=(dialog,), daemon=True).start()
+        except OSError:
+            send('sendToPropertyInspector', context, accountStatus='Cannot open the authorisation window.')
+            return
+    label = 'Connected to Discord Phoenix' if ready.is_set() else status
+    send('sendToPropertyInspector', context, accountStatus=label,
+         pending=pending, connected=ready.is_set())
+
 media_events = {'VIDEO_STATE_UPDATE':'video','SCREENSHARE_STATE_UPDATE':'screenshare'}
 fields = {'togglemute':'mute','toggledeafen':'deaf','togglevideo':'video',
           'togglescreenshare':'screenshare'}
@@ -79,16 +100,19 @@ class RPC:
             if d.get('evt')=='ERROR': raise Rejected(cmd,d['data'].get('code'))
             return d.get('data')
 
-    def login(self):
+    def connect(self, client_id):
         self.s.settimeout(60)
         self.s.connect(os.environ['XDG_RUNTIME_DIR']+'/discord-ipc-0')
         pid,uid,_=struct.unpack('3i',self.s.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))
         if uid!=os.getuid() or not phoenix.samefile(f'/proc/{pid}/exe'):
             raise PermissionError()
-        c=json.loads(settings.read_text())
-        self.write(0,dict(v=1,client_id=c['clientId']))
+        self.write(0,dict(v=1,client_id=client_id))
         if self.read().get('evt')!='READY': raise ConnectionError()
-        self.call('AUTHENTICATE',dict(access_token=c['accessToken']))
+
+    def login(self):
+        credentials = phoenix_auth.load()
+        self.connect(credentials['client_id'])
+        self.call('AUTHENTICATE',dict(access_token=credentials['access_token']))
         update(self.call('GET_VOICE_SETTINGS'))
         for event in ('VOICE_SETTINGS_UPDATE', *media_events):
             try: self.call('SUBSCRIBE',evt=event)
@@ -117,6 +141,7 @@ class RPC:
             self.call({'togglevideo':'TOGGLE_VIDEO','togglescreenshare':'TOGGLE_SCREENSHARE'}[action])
 
 def worker():
+    global status
     import select
     while not stop.is_set():
         context=None
@@ -154,7 +179,14 @@ def worker():
             voice.clear()
             if context: send('showAlert',context)
             print(e if isinstance(e,Rejected) else type(e).__name__,file=sys.stderr)
-            stop.wait(4)
+            if isinstance(e, phoenix_auth.AuthError):
+                status = str(e)
+            elif isinstance(e, Rejected):
+                status = 'Discord rejected the request. Authorise again.'
+            else:
+                status = 'Cannot reach Discord Phoenix. Check that it is running.'
+            retry.wait(5)
+            retry.clear()
 
 def draw_sound(ctx,params):
     sound=(params or {}).get('sound') or {}
@@ -176,6 +208,9 @@ def message(client,raw):
         keys.pop(ctx,None)
     elif event in ('willAppear','didReceiveSettings','keyDown','sendToPlugin'):
         action=d.get('action','').split('.')[-1]
+        if event == 'sendToPlugin' and (d.get('payload') or {}).get('account'):
+            account(ctx, d['payload']['account'])
+            return
         if event=="keyDown": print("Pressed",action,file=sys.stderr)
         params=d.get('payload',{}).get('settings',keys.get(ctx,('',{}))[1])
         if event in ('willAppear','didReceiveSettings'):

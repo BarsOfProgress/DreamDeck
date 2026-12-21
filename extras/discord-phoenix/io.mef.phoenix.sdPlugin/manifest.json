@@ -2,12 +2,13 @@
   "Name": "Discord-Phoenix-Deck",
   "Category": "Discord Phoenix",
   "Author": "mef",
-  "Version": "0.1.9",
+  "Version": "0.2.0",
   "Icon": "icon",
   "CodePathLin": "deck.py",
   "Actions": [
     {
       "Name": "Toggle Mute",
+      "PropertyInspectorPath": "account.html",
       "UUID": "io.mef.phoenix.togglemute",
       "Icon": "togglemute0",
       "States": [
@@ -26,6 +27,7 @@
     },
     {
       "Name": "Toggle Deafen",
+      "PropertyInspectorPath": "account.html",
       "UUID": "io.mef.phoenix.toggledeafen",
       "Icon": "toggledeafen0",
       "States": [
@@ -44,6 +46,7 @@
     },
     {
       "Name": "Toggle Video",
+      "PropertyInspectorPath": "account.html",
       "UUID": "io.mef.phoenix.togglevideo",
       "Icon": "togglevideo0",
       "States": [
@@ -62,6 +65,7 @@
     },
     {
       "Name": "Toggle Screen Share",
+      "PropertyInspectorPath": "account.html",
       "UUID": "io.mef.phoenix.togglescreenshare",
       "Icon": "togglescreenshare0",
       "States": [
