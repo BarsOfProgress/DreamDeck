@@ -147,6 +147,10 @@
 		(cells[flatIndexFromRowCol(newRow, newCol)] as HTMLElement)?.focus();
 	}
 
+	function clearSelection(event: Event) {
+		if (event.target instanceof Element && !event.target.closest("dialog")) inspectedInstance.set(null);
+	}
+
 	function handleGridFocusin(event: FocusEvent) {
 		const grid = event.currentTarget as HTMLElement;
 		const cells = Array.from(grid.querySelectorAll("[role='gridcell']"));
@@ -167,8 +171,8 @@
 		aria-label={device.name}
 		aria-describedby="grid-description"
 		tabindex="-1"
-		on:click={() => inspectedInstance.set(null)}
-		on:keyup={() => inspectedInstance.set(null)}
+		on:click={clearSelection}
+		on:keyup={clearSelection}
 		on:keydown|capture={handleGridKeydown}
 		on:focusin={handleGridFocusin}
 	>
@@ -252,13 +256,13 @@
 	.deck > div {
 		--pitch: min(132px, 82.4cqw / var(--columns), 88cqh / var(--rows));
 	}
-	.deck :global([role="row"] > div) {
+	.deck :global(.key-face) {
 		width: var(--pitch);
 		height: var(--pitch);
 		display: grid;
 		place-items: center;
 	}
-	.deck :global(canvas) {
+	.deck :global(.key-face > canvas) {
 		width: calc(var(--pitch) * 0.83);
 		height: auto;
 		--face: var(--deck-panel);
@@ -271,26 +275,26 @@
 		box-shadow: 0 0 0 1px #171819, 0 2px 2px #0005;
 		outline: none;
 	}
-	:global(html:not([data-theme="Graphite"])) .deck :global(canvas) {
+	:global(html:not([data-theme="Graphite"])) .deck :global(.key-face > canvas) {
 		--rim: linear-gradient(155deg, var(--deck-muted), var(--color-neutral-600));
 		box-shadow: 0 0 0 1px var(--deck-line);
 	}
-	:global(html:not([data-theme="Graphite"])) .deck :global(canvas:is(:hover, .inspected, :focus-visible)) {
+	:global(html:not([data-theme="Graphite"])) .deck :global(.key-face > canvas:is(:hover, .inspected, :focus-visible)) {
 		--rim: linear-gradient(var(--deck-accent), var(--deck-accent));
 	}
-	.deck :global(canvas[draggable="true"]) {
+	.deck :global(.key-face > canvas[draggable="true"]) {
 		width: calc(var(--pitch) * 0.79);
 		--face: #090a0b;
 		--rim: linear-gradient(155deg, #a1a4a8, #5a5d62 28%, #393b40 65%, #25272b);
 	}
-	.deck :global(canvas.infobar) {
+	.deck :global(.key-face > canvas.infobar) {
 		width: calc(var(--pitch) * 1.94);
 	}
-	.deck :global(canvas:hover) {
+	.deck :global(.key-face > canvas:hover) {
 		--rim: linear-gradient(155deg, #b2b5b9, #73767a 35%, #494c51 80%);
 	}
-	.deck :global(canvas.inspected),
-	.deck :global(canvas:focus-visible) {
+	.deck :global(.key-face > canvas.inspected),
+	.deck :global(.key-face > canvas:focus-visible) {
 		--rim: linear-gradient(155deg, #fafafa, #b9bcbf 35%, #818489 80%);
 	}
 </style>

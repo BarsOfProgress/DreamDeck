@@ -193,7 +193,7 @@
 		label + (slot ? ": " + slot.action.name + (state?.show && (state?.text_override || state?.text) ? " - " + (state.text_override || state.text) : "") : "");
 </script>
 
-<div class="relative" style:transform={context && active ? undefined : `scale(${(112 / size) * scale})`}>
+<div class="key-face relative" style:transform={context && active ? undefined : `scale(${(112 / size) * scale})`}>
 	<canvas
 		bind:this={canvas}
 		class="relative border-3 border-neutral-700 rounded-3xl outline-none"

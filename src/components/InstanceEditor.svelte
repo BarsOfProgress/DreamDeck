@@ -14,8 +14,10 @@
 	let bold: boolean;
 	let italic: boolean;
 
+	let dialog: HTMLDialogElement;
 	let fonts: string[] = [];
 	onMount(async () => {
+		dialog.showModal();
 		fonts = await invoke("get_fonts");
 	});
 
@@ -47,36 +49,31 @@
 		reader.readAsDataURL(file);
 	}
 
-	function update(instance: ActionInstance) {
+	function update(instance: ActionInstance, state: number) {
 		bold = instance.states[state].style.includes("Bold");
 		italic = instance.states[state].style.includes("Italic");
 	}
-	$: update(instance);
+	$: update(instance, state);
 	$: invoke("set_state", { context: instance.context, index: state, state: instance.states[state] });
 
 	let canvas: HTMLCanvasElement;
 	$: renderImage(canvas, null, instance.states[state], instance.action.states[state]?.image ?? instance.action.icon, false, false, true, false, false, 0);
 </script>
 
-<svelte:window
-	on:keydown={(event) => {
-		if (event.key == "Escape") showEditor = false;
-	}}
-/>
-
-<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 p-2 text-neutral-300 bg-neutral-700 border border-neutral-600 rounded-lg z-10">
-	<div class="flex flex-row">
-		<div class="select-wrapper m-1 w-full">
+<dialog bind:this={dialog} on:close={() => (showEditor = false)} aria-labelledby="editor-title">
+	<header>
+		<h2 id="editor-title">{$t("key.edit")} · {instance.action.name}</h2>
+		<div class="select-wrapper">
 			<select class="w-full bg-neutral-600! border-neutral-500!" bind:value={state} aria-label={$t("instance_editor.state")}>
 				{#each instance.states as _, i}
 					<option value={i}>{$t("instance_editor.state.n", { n: i + 1 })}</option>
 				{/each}
 			</select>
 		</div>
-		<button class="ml-2 mr-1 float-right text-xl text-neutral-300" on:click={() => (showEditor = false)} aria-label={$t("settings.close")}>✕</button>
-	</div>
-	<div class="flex flex-row mx-1">
-		<div class="flex flex-col justify-center items-center mt-2 mb-1">
+		<button class="close" on:click={() => dialog.close()} aria-label={$t("settings.close")}>✕</button>
+	</header>
+	<div class="editor-body">
+		<div class="artwork">
 			<button
 				on:click={(event) => {
 					if (event.ctrlKey) return;
@@ -102,7 +99,7 @@
 					class="bg-black border border-neutral-600 rounded-xl cursor-pointer"
 					width={144}
 					height={144}
-					style={`transform: scale(${128 / 144}); margin: ${(128 - 144) / 2}px;`}
+					style="width: 128px; height: 128px;"
 					aria-label={$t("instance_editor.image.n", { n: state + 1 })}
 				/>
 			</button>
@@ -203,7 +200,7 @@
 			}}
 		/>
 
-		<div class="flex flex-col justify-center pl-4 pr-2 pt-4 pb-2 space-y-2">
+		<div class="fields">
 			<div class="flex flex-row items-center space-x-2">
 				<label for="editor-text">{$t("instance_editor.text")}</label>
 				<textarea
@@ -300,4 +297,104 @@
 			</div>
 		</div>
 	</div>
-</div>
+</dialog>
+
+<style>
+	dialog {
+		position: fixed;
+		inset: 0;
+		margin: auto;
+		width: min(552px, 94vw);
+		max-height: 90vh;
+		overflow: auto;
+		background: var(--deck-bg);
+		color: var(--deck-text);
+		border: 1px solid var(--color-neutral-600);
+		border-radius: 10px;
+		font-size: 14px;
+		box-shadow: 0 12px 36px #0004;
+	}
+	dialog::backdrop {
+		background: rgb(0 0 0 / 46%);
+	}
+	header {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 12px 16px;
+		background: var(--deck-header);
+		border-bottom: 1px solid var(--deck-line);
+	}
+	h2 {
+		flex: 1;
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+	header .select-wrapper {
+		width: 126px;
+	}
+	.close {
+		width: 26px;
+		height: 26px;
+		border-radius: 5px;
+	}
+	.close:hover {
+		background: var(--deck-field);
+	}
+	.editor-body {
+		display: grid;
+		grid-template-columns: 146px minmax(0, 1fr);
+		padding: 20px;
+		gap: 24px;
+	}
+	.artwork,
+	.fields {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+	.artwork {
+		align-items: center;
+		gap: 4px;
+	}
+	.artwork > button:not(:first-child) {
+		width: 100%;
+		padding: 4px;
+		font-size: 13px;
+	}
+	.fields {
+		gap: 12px;
+	}
+	.fields > div {
+		flex-wrap: wrap;
+		row-gap: 6px;
+	}
+	.fields label:first-child:not([for="editor-bold"]) {
+		min-width: 54px;
+	}
+	.fields input[list],
+	textarea {
+		flex: 1;
+		min-width: 80px;
+	}
+	.fields input:not([type="checkbox"]),
+	textarea,
+	.fields select {
+		background: var(--deck-field);
+		color: var(--deck-text);
+		border: 1px solid var(--color-neutral-600);
+		border-radius: 5px;
+		height: 30px;
+		padding: 3px 6px;
+	}
+	.fields input[type="color"] {
+		width: 44px;
+		padding: 2px;
+	}
+	.fields select {
+		flex: 1;
+	}
+	.fields :focus-visible {
+		outline: 2px solid var(--deck-accent);
+	}
+</style>
