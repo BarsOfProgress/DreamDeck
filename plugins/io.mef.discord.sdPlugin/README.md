@@ -1,4 +1,4 @@
-# Gridlock Discord 0.2.2
+# Gridlock Discord 0.2.3
 
 Native x86-64 Linux plugin for Gridlock, targeting Arch Linux and KDE Plasma 6 on Wayland. Independent GPL-3.0-or-later implementation. No Wine, X11 hotkeys, bot, account password or personal Discord session token. This is an experimental release. Authorization has been tested on Discord Phoenix. Stock Discord still needs live validation.
 

@@ -3,7 +3,7 @@
   "Author": "mef",
   "Category": "Gridlock Discord",
   "Description": "Native Discord controls for Gridlock on Linux",
-  "Version": "0.2.2",
+  "Version": "0.2.3",
   "Icon": "icons/plugin",
   "OS": [
     {

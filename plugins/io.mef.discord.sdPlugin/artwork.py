@@ -24,7 +24,7 @@ def dot(x, y, r, color=WHITE):
 
 def bars(heights, color=WHITE, mid=32):
     return "".join(
-        box(32 + (i - (len(heights) - 1) / 2) * 8 - 2.5, mid - h / 2, 5, h, 2.5, color)
+        box(32 + (i - (len(heights) - 1) / 2) * 7 - 2, mid - h / 2, 4, h, 2, color)
         for i, h in enumerate(heights)
     )
 
@@ -33,97 +33,79 @@ def scale(shape, ratio, x=32, y=32):
     return f'<g transform="translate({x} {y}) scale({ratio}) translate(-32 -32)">{shape}</g>'
 
 
+def line(d, width=4, color=WHITE):
+    return f'<path d="{d}" stroke="{color}" stroke-width="{width}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
 def mute(shape):
-    slash = (
-        '<g transform="rotate(-45 32 32)">'
-        + box(26, 1, 12, 62, 6, RED)
-        + box(29, 3, 6, 58, 3)
-        + "</g>"
-    )
-    return shape + slash
+    slash = "M13 13L51 51"
+    return shape + line(slash, 9, RED) + line(slash)
 
 
 def check(shape):
     return (
         shape
-        + dot(47, 47, 14, GREEN)
-        + dot(47, 47, 11)
-        + path("M39 47l3-3 4 4 6-7 3 3-9 10z", GREEN)
+        + dot(49, 46, 10, GREEN)
+        + dot(49, 46, 8)
+        + line("M45 46l3 3 5-6", 2.4, GREEN)
     )
 
 
-mic = box(23, 8, 18, 30, 9) + path(
-    "M15 26a3 3 0 0 1 3 3 14 14 0 0 0 28 0 3 3 0 0 1 6 0A20 20 0 0 1 35 49v3h5a3 3 0 0 1 0 6H24a3 3 0 0 1 0-6h5v-3A20 20 0 0 1 12 29a3 3 0 0 1 3-3"
-)
+mic = box(25, 10, 14, 27, 7) + line("M17 29a15 15 0 0 0 30 0M32 44V54M25 54H39")
 cans = (
-    path("M9 42V31a23 23 0 0 1 46 0v11h-7V31a16 16 0 0 0-32 0v11z")
-    + box(8, 30, 16, 24, 6)
-    + box(40, 30, 16, 24, 6)
+    line("M12 41V31a20 20 0 0 1 40 0v10")
+    + box(10, 30, 11, 22, 4)
+    + box(43, 30, 11, 22, 4)
 )
-bubble = box(7, 11, 50, 37, 12) + path("M16 42v12q0 4 4 1l15-11z")
-talk = bubble + bars([10, 21, 15, 25, 10], BLURPLE, 29)
-quiet = bubble + box(23, 19, 7, 21, 3, BLURPLE) + box(34, 19, 7, 21, 3, BLURPLE)
-mode = box(6, 13, 52, 38, 8) + path(
-    "M12 42V22h8q6 0 6 7t-6 7h-3v6z M17 26v6h2q2 0 2-3t-2-3z M27 22h12v5h-4v15h-5V27h-3z M41 22h12v5h-4v15h-5V27h-3z",
-    GREEN,
-)
-phone = path(
-    "M14 10q6-4 9 2l5 10q1 3-2 6l-4 3q4 8 12 12l4-5q2-2 6 0l10 5q5 3 1 9-5 7-14 4Q16 49 8 23q-2-8 6-13"
-)
-plus = box(41, 8, 6, 20, 2) + box(34, 15, 20, 6, 2)
-tick = path("M32 18l5-5 6 6L54 7l5 5-16 17z")
-text = bubble + path(
-    "M24 17h6l-1 5h7l1-5h6l-1 5h5v5h-6l-1 5h5v5h-6l-1 5h-6l1-5h-7l-1 5h-6l1-5h-4v-5h5l1-5h-4v-5h5z M28 27l-1 5h7l1-5z",
-    BLURPLE,
-)
-server = "".join(
-    box(9, y, 46, 13, 5)
-    + dot(18, y + 6.5, 3, BLURPLE)
-    + box(33, y + 4, 15, 5, 2, BLURPLE)
-    for y in (9, 26, 43)
-)
-camera = box(6, 16, 34, 32, 7) + path("M44 25l10-7q4-2 4 3v22q0 5-4 3l-10-7z")
+camera = box(9, 19, 30, 26, 5) + path("M43 26l9-6q3-2 3 2v20q0 4-3 2l-9-6z")
 
 
 def screen(bg):
     return (
-        box(6, 10, 52, 36, 6)
-        + box(27, 42, 10, 11, 1)
-        + box(17, 50, 30, 6, 3)
-        + path("M32 16l13 13h-9v10h-8V29h-9z", bg)
+        box(9, 13, 46, 32, 4)
+        + line("M32 44V52M20 52H44")
+        + line("M32 39V20M23 29L32 20L41 29", 4, bg)
     )
 
 
 sound = (
-    path("M20 17q0-3 4-4l24-5q4-1 4 4v29h-7V21l-18 4v21h-7z")
-    + '<ellipse cx="17" cy="47" rx="10" ry="8" fill="white"/><ellipse cx="42" cy="42" rx="10" ry="8" fill="white"/>'
+    line("M24 46V18L49 12V40")
+    + path("M24 17l25-6v7l-25 6z")
+    + '<ellipse cx="17.5" cy="46" rx="8.5" ry="6.5" fill="white"/><ellipse cx="42.5" cy="40" rx="8.5" ry="6.5" fill="white"/>'
 )
-volume = (
-    path("M10 23h9L34 11q4-3 4 2v38q0 5-4 2L19 41h-9q-4 0-4-4V27q0-4 4-4")
-    + box(43, 23, 6, 18, 3)
-    + box(53, 16, 6, 32, 3)
+
+bubble = box(10, 14, 44, 31, 9) + path("M19 42v10q0 2 2 1l13-10z")
+talk = bubble + bars([9, 18, 13, 21, 9], BLURPLE, 29)
+quiet = bubble + box(24, 20, 5, 19, 2.5, BLURPLE) + box(35, 20, 5, 19, 2.5, BLURPLE)
+mode = box(9, 16, 46, 32, 6) + line(
+    "M16 40V24h4a4.5 4.5 0 0 1 0 9h-4M29 24h8M33 24v16M41 24h8M45 24v16", 3.4, GREEN
 )
-user = (
-    dot(22, 20, 11)
-    + path("M4 48q2-13 18-13t18 13q1 5-5 5H9q-6 0-5-5")
-    + box(43, 24, 6, 18, 3)
-    + box(53, 17, 6, 32, 3)
+phone = path(
+    "M13 12q6-4 8 1l5 10q1 2-1 4l-5 4q5 9 14 14l4-5q2-2 5-1l9 5q5 3 1 8-5 6-13 3Q18 48 10 25q-3-8 3-13"
 )
-device = (
-    box(19, 8, 7, 18, 3)
-    + box(38, 8, 7, 18, 3)
-    + path("M12 23h40v6q0 17-16 20v8h-8v-8Q12 46 12 29z")
+plus = line("M44 10v16M36 18h16")
+tick = line("M34 18l7 7L54 11")
+text = bubble + line("M28 20l-4 19M40 20l-4 19M22 25h22M20 34h22", 3.6, BLURPLE)
+server = "".join(
+    box(11, y, 42, 11, 4)
+    + dot(19, y + 5.5, 2.4, BLURPLE)
+    + box(34, y + 4, 13, 3, 1.5, BLURPLE)
+    for y in (11, 27, 43)
 )
+levels = line("M45 25v14M54 19v26")
+volume = path("M12 24h9L34 13q3-2 3 2v34q0 4-3 2L21 40h-9q-3 0-3-3V27q0-3 3-3") + levels
+user = dot(23, 21, 9) + path("M7 47q2-12 16-12t16 12q0 4-4 4H11q-4 0-4-4") + levels
+device = line("M23 10v15M41 10v15M32 44v10", 5) + path("M15 23h34v5a17 17 0 0 1-34 0z")
 bell = path(
-    "M27 13a5 5 0 0 1 10 0q13 4 13 20l5 9q3 6-4 6H13q-7 0-4-6l5-9q0-16 13-20"
-) + path("M24 51h16a8 8 0 0 1-16 0")
-alerts = bell + dot(47, 16, 13, PINK) + dot(47, 16, 9)
-stats = box(8, 28, 13, 26, 4) + box(26, 10, 13, 44, 4) + box(44, 20, 13, 34, 4)
+    "M28 15a4 4 0 0 1 8 0q11 3 11 18l5 9q2 4-3 4H15q-5 0-3-4l5-9q0-15 11-18"
+) + path("M25 49h14a7 7 0 0 1-14 0")
+alerts = bell + dot(46, 17, 11, PINK) + dot(46, 17, 7)
+stats = box(11, 29, 10, 23, 3) + box(27, 12, 10, 40, 3) + box(43, 21, 10, 31, 3)
 popup = (
-    box(7, 13, 50, 38, 7)
-    + box(13, 20, 38, 6, 3, BLURPLE)
-    + dot(19, 38, 5, BLURPLE)
-    + box(29, 35, 20, 6, 3, BLURPLE)
+    box(10, 16, 44, 32, 5)
+    + box(15, 22, 34, 4, 2, BLURPLE)
+    + dot(20, 36, 4, BLURPLE)
+    + box(29, 34, 18, 4, 2, BLURPLE)
 )
 
 # Same action IDs and state order as earlier releases. A second visual cue
@@ -136,12 +118,12 @@ actions = {
         talk,
         GREEN,
         bubble
-        + bars([16, 26, 12, 22, 16], GREEN, 29)
-        + dot(48, 49, 9, GREEN)
-        + dot(48, 49, 5),
+        + bars([13, 21, 10, 18, 13], GREEN, 29)
+        + dot(46, 46, 8, GREEN)
+        + dot(46, 46, 4.5),
     ),
     "quiet": ("Push to Mute", quiet, RED, mute(quiet.replace(BLURPLE, RED))),
-    "mode": ("Voice Input Mode", bars([14, 32, 48, 25, 16]), GREEN, mode),
+    "mode": ("Voice Input Mode", bars([12, 28, 42, 22, 14]), GREEN, mode),
     "voice": ("Voice Channel", phone + plus, GREEN, phone + tick),
     "text": ("Text Channel", text),
     "server": ("Server", server),
@@ -156,7 +138,7 @@ actions = {
         "Server Stats",
         stats,
         PINK,
-        stats + dot(51, 14, 11, PINK) + dot(51, 14, 7),
+        stats + dot(49, 15, 10, PINK) + dot(49, 15, 6),
     ),
     "notifications": (
         "Discord Popups · Plasma",
@@ -171,7 +153,7 @@ manifest = dict(
     Author="mef",
     Category="Gridlock Discord",
     Description="Native Discord controls for Gridlock on Linux",
-    Version="0.2.2",
+    Version="0.2.3",
     Icon="icons/plugin",
     OS=[dict(Platform="linux")],
     CodePathLin=binary,

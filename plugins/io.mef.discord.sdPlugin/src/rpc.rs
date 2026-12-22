@@ -216,7 +216,7 @@ fn exchange(a: &mut V, code: Option<&str>) -> Result<()> {
     let token: V = reqwest::blocking::Client::builder()
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(15))
-        .user_agent("Gridlock Discord/0.2.2")
+        .user_agent("Gridlock Discord/0.2.3")
         .build()?
         .post("https://discord.com/api/v10/oauth2/token")
         .form(&form)
