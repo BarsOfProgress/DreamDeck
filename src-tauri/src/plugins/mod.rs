@@ -50,6 +50,44 @@ pub static PORT_BASE: LazyLock<u16> = LazyLock::new(|| {
 	base
 });
 
+/// Plugins use host interpreters and libraries, even when Gridlock runs from an AppImage.
+fn plugin_command(program: impl AsRef<std::ffi::OsStr>) -> Command {
+	let command = Command::new(program);
+	#[cfg(target_os = "linux")]
+	{
+		let mut command = command;
+		if let (Some(_), Some(root)) = (std::env::var_os("APPIMAGE"), std::env::var_os("APPDIR")) {
+			let root = path::Path::new(&root);
+			if root.parent().is_some() && root.is_absolute() {
+				for key in [
+					"PATH", "LD_LIBRARY_PATH", "PYTHONHOME", "PYTHONPATH", "PERLLIB", "XDG_DATA_DIRS",
+					"GDK_PIXBUF_MODULE_FILE", "GTK_DATA_PREFIX", "GSETTINGS_SCHEMA_DIR", "GTK_EXE_PREFIX",
+					"GI_TYPELIB_PATH", "GTK_PATH", "GTK_IM_MODULE_FILE", "GIO_MODULE_DIR", "QT_PLUGIN_PATH",
+					"GST_PLUGIN_SYSTEM_PATH", "GST_PLUGIN_SYSTEM_PATH_1_0",
+				] {
+					let Some(value) = std::env::var_os(key) else { continue };
+					if !std::env::split_paths(&value).any(|p| p.starts_with(root)) {
+						continue;
+					}
+					let host = std::env::split_paths(&value).filter(|p| !p.starts_with(root) && !p.as_os_str().is_empty());
+					match std::env::join_paths(host) {
+						Ok(value) if !value.is_empty() => {
+							command.env(key, value);
+						}
+						_ => {
+							command.env_remove(key);
+						}
+					}
+				}
+				command.env_remove("APPIMAGE").env_remove("APPDIR");
+			}
+		}
+		command
+	}
+	#[cfg(not(target_os = "linux"))]
+	command
+}
+
 /// Attach a kernel-enforced "die when parent dies" signal to a plugin child process.
 #[cfg(target_os = "linux")]
 fn attach_parent_death_signal(command: &mut Command) {
@@ -251,7 +289,7 @@ pub async fn initialise_plugin(path: path::PathBuf, spawner_tx: mpsc::Sender<Spa
 		// Check for Node.js installation and version in one go.
 		let command = if is_flatpak() { "flatpak-spawn" } else { "node" };
 		let extra_args = if is_flatpak() { vec!["--host", "node"] } else { vec![] };
-		let version_output = Command::new(command).args(&extra_args).arg("--version").output();
+		let version_output = plugin_command(command).args(&extra_args).arg("--version").output();
 		if version_output.is_err() || String::from_utf8(version_output.unwrap().stdout).unwrap().trim() < "v20.0.0" {
 			return Err(anyhow!("Node.js version 20.0.0 or higher is required"));
 		}
@@ -261,7 +299,7 @@ pub async fn initialise_plugin(path: path::PathBuf, spawner_tx: mpsc::Sender<Spa
 
 		spawner_tx
 			.send(Box::new(move || {
-				let mut command = Command::new(command);
+				let mut command = plugin_command(command);
 				command
 					.current_dir(path)
 					.args(extra_args)
@@ -283,7 +321,7 @@ pub async fn initialise_plugin(path: path::PathBuf, spawner_tx: mpsc::Sender<Spa
 	} else if use_wine {
 		let command = if is_flatpak() { "flatpak-spawn" } else { "wine" };
 		let extra_args = if is_flatpak() { vec!["--host", "wine"] } else { vec![] };
-		let result = Command::new(command)
+		let result = plugin_command(command)
 			.args(&extra_args)
 			.arg("--version")
 			.stdout(Stdio::null())
@@ -300,7 +338,7 @@ pub async fn initialise_plugin(path: path::PathBuf, spawner_tx: mpsc::Sender<Spa
 
 		spawner_tx
 			.send(Box::new(move || {
-				let mut command = Command::new(command);
+				let mut command = plugin_command(command);
 				command
 					.current_dir(&path)
 					.args(extra_args)
@@ -331,7 +369,7 @@ pub async fn initialise_plugin(path: path::PathBuf, spawner_tx: mpsc::Sender<Spa
 
 		spawner_tx
 			.send(Box::new(move || {
-				let mut command = Command::new(path.join(code_path));
+				let mut command = plugin_command(path.join(code_path));
 				command
 					.current_dir(path)
 					.args(args)

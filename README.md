@@ -23,6 +23,19 @@ Gridlock installs **without plugins**. Choose the [Starter Pack, Discord and Dis
   <p><em>Choose a palette in Settings → General → Theme. Changes appear immediately.</em></p>
 </div>
 
+## Linux AppImage
+
+[**Download Gridlock 2.14.4 · Linux x86-64**](https://github.com/BarsOfProgress/Gridlock/releases/download/v2.14.4/Gridlock-2.14.4-x86_64.AppImage)
+
+Quit any running copy of Gridlock or OpenDeck. From the download folder, run
+
+```sh
+chmod +x Gridlock-2.14.4-x86_64.AppImage
+./Gridlock-2.14.4-x86_64.AppImage
+```
+
+If your deck isn’t detected, check the [USB access rules](src-tauri/bundle/40-streamdeck.rules). The AppImage uses your existing profiles and plugins. For a new setup, choose your [optional plugins](#optional-plugins) before importing profiles.
+
 ## What's different
 
 | | Gridlock changes |
