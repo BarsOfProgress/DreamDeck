@@ -9,7 +9,6 @@
 	"bundle": {
 		"active": true,
 		"targets": "all",
-		"resources": { "target/plugins/": "plugins/" },
 		"linux": {
 			"deb": {
 				"desktopTemplate": "bundle/opendeck.desktop",

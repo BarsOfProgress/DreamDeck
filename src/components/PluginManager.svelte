@@ -250,8 +250,6 @@
 	<div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 		<!-- prettier-ignore -->
 		{#each installed.sort((a, b) =>
-			(a.builtin && !b.builtin) ? -1 :
-			(b.builtin && !a.builtin) ? 1 :
 			(a.has_settings_interface && !b.has_settings_interface) ? -1 :
 			(b.has_settings_interface && !a.has_settings_interface) ? 1 :
 			a.id.localeCompare(b.id)
@@ -293,7 +291,7 @@
 
 				{#if $settings?.developer}
 					<ArrowClockwise size="24" class="mt-2 text-neutral-400" />
-				{:else if !plugin.builtin}
+				{:else}
 					<Trash size="24" class="mt-2 text-neutral-400" />
 				{/if}
 			</ListedPlugin>

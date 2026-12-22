@@ -2,7 +2,6 @@
 
 const ROOT = new URL("../", import.meta.url);
 const METAINFO = new URL("../src-tauri/bundle/opendeck.metainfo.xml", import.meta.url);
-const STARTERPACK_MANIFEST = new URL("../plugins/com.amansprojects.starterpack.sdPlugin/assets/manifest.json", import.meta.url);
 
 function usage(): never {
 	console.error("Usage: deno run -A scripts/bump_version.ts <version>");
@@ -40,19 +39,8 @@ async function bumpCrateVersion(version: string) {
 	await run("cargo", ["update", "-p", "opendeck", "--manifest-path", manifest.pathname], cwd);
 }
 
-async function bumpStarterPackManifestVersion(version: string) {
-	const json = await Deno.readTextFile(STARTERPACK_MANIFEST);
-	const match = /(^\s*\"Version\"\s*:\s*)\"([^\"]+)\"/m.exec(json);
-	if (!match) throw new Error("Failed to find Version in starter pack manifest.json");
-	const current = match[2];
-	if (current === version) throw new Error(`Starter pack manifest.json already contains ${version}`);
-
-	const updated = json.replace(match[0], `${match[1]}"${version}"`);
-	await Deno.writeTextFile(STARTERPACK_MANIFEST, updated);
-}
-
 async function prependMetainfoRelease(version: string) {
-	const fromRef = await run("git", ["describe", "--tags", "--abbrev=0"]);
+	const fromRef = await run("git", ["describe", "--tags", "--match", "v[0-9]*", "--abbrev=0"]);
 	const subjectsRaw = await run("git", ["log", "--reverse", "--pretty=format:%s", `${fromRef}..HEAD`]);
 	const subjects = subjectsRaw
 		.split(/\r?\n/)
@@ -86,6 +74,5 @@ if (import.meta.main) {
 	if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version)) usage();
 
 	await bumpCrateVersion(version);
-	await bumpStarterPackManifestVersion(version);
 	await prependMetainfoRelease(version);
 }

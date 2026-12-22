@@ -5,7 +5,7 @@ Native x86-64 Linux plugin for Gridlock, targeting Arch Linux and KDE Plasma 6 o
 ## Install and authorize
 
 1. Install Discord or Discord Phoenix, OpenSSL 3, libsecret (secret-tool), KDialog, kconfig and xdg-utils. Enable a Secret Service provider such as KWallet. Start Discord and log in.
-2. Gridlock bundles this plugin on x86-64 Linux. If missing, import the generated .streamDeckPlugin archive in the plugin manager. Place a Gridlock Discord action on a key.
+2. [Download the x86-64 Linux plugin](https://github.com/BarsOfProgress/Gridlock/releases/download/discord-v0.2.3/Gridlock-Discord.zip) and import the ZIP via **Plugins → Install from file**. If Gridlock Discord is already installed, keep it. Place a Gridlock Discord action on a key.
 3. Create your own application in the [Discord developer portal](https://discord.com/developers/applications). Discord restricts RPC to approved apps or registered testers of unapproved apps. Access to particular scopes can still be refused. You cannot use Elgato's approval for this application.
 4. Select **Authorize** in the inspector. Enter the application ID and application secret in the KDE dialogs, then approve Discord's prompt. Under **Authorization options**, select every permission you need together. Media and notification permissions default on for their respective tiles. Reauthorizing replaces the previous grant. If the client refuses these scopes, use a Mute inspector for base access. The command-line equivalent is `gridlock-discord --authorize` with optional `--media` and `--alerts` on the installed binary.
 5. Use **Browse** or enter IDs manually. Discord Developer Mode enables Copy ID. Pick a server before browsing channels. Choose a user while in the same call.

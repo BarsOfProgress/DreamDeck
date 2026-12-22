@@ -14,7 +14,7 @@
 
 Gridlock is an independent fork of **[OpenDeck](https://github.com/nekename/OpenDeck)** by **Aman Khanna (nekename) and contributors**. Drag actions onto your deck, customise keys and switch profiles as you move between apps.
 
-Download [GPU Screen Recorder and Fluxer](#optional-plugins) separately for Linux. [Gridlock Discord](#gridlock-discord) provides 17 actions for Discord and Discord Phoenix on x86-64 Linux.
+Gridlock installs **without plugins**. Choose the [Starter Pack, Discord and Discord Phoenix, GPU Screen Recorder or Fluxer](#optional-plugins) to add the controls you use.
 
 > **Modification notice** — BarsOfProgress modified OpenDeck on 18–22 December 2026. Gridlock is distributed under the [GNU GPL version 3 or later](LICENSE.md).
 
@@ -42,18 +42,22 @@ OpenDeck's Rust backend, profiles, Stream Deck SDK and OpenAction plugin support
 
 ## Gridlock Discord
 
-Gridlock bundles one native Rust Discord plugin on x86-64 Linux. Use it with Discord or Discord Phoenix, one client at a time. Assign keys for calls, channels, camera, sharing and soundboard playback, or turn a dial to adjust volume. Client support varies.
+Gridlock Discord is an optional native Rust plugin for x86-64 Linux. Use it with Discord or Discord Phoenix, one client at a time. Assign keys for calls, channels, camera, sharing and soundboard playback, or turn a dial to adjust volume. Client support varies.
 
-[Set up Gridlock Discord and authorise your application](plugins/io.mef.discord.sdPlugin#install-and-authorize) · [Action coverage](plugins/io.mef.discord.sdPlugin#action-coverage)
+[Set up Gridlock Discord and authorise your application](extras/io.mef.discord.sdPlugin#install-and-authorize) · [Action coverage](extras/io.mef.discord.sdPlugin#action-coverage)
 
 If you installed the old standalone Phoenix plugin, back up your profiles and replace its keys with Gridlock Discord actions before removing it. Gridlock drops keys whose plugin is missing.
 
 ## Optional plugins
 
-Download either ZIP and import it from **Plugins** in Gridlock. Both plugins are optional and can be installed independently.
+Download a ZIP below and choose **Plugins → Install from file** in Gridlock. Select the ZIP without extracting it. Existing installations keep their plugins.
 
-| Plugin | Keypad actions | Download |
+**Moving a profile to a fresh installation?** Install its plugins first. Gridlock removes keys whose plugins are missing when it loads a profile.
+
+| Linux plugin | Actions | Download |
 | --- | --- | --- |
+| 🟠 [Starter Pack](extras/com.amansprojects.starterpack.sdPlugin) | **5** · Run commands, open URLs, simulate input, switch profiles and adjust brightness | [Starter Pack ZIP · x86-64](https://github.com/BarsOfProgress/Gridlock/releases/download/starter-v2.14.3/Gridlock-Starter-Pack.zip) |
+| 🔵 [Gridlock Discord](extras/io.mef.discord.sdPlugin#install-and-authorize) | **17** · Discord and Discord Phoenix calls, camera, sharing, soundboard and volume | [Discord ZIP · x86-64](https://github.com/BarsOfProgress/Gridlock/releases/download/discord-v0.2.3/Gridlock-Discord.zip) |
 | 🟢 [GPU Screen Recorder](extras/io.mef.gsr.sdPlugin#installation) | **11** · Record, pause, save replays, capture screenshots, stream and control recorder audio | [GPU Screen Recorder ZIP](https://github.com/BarsOfProgress/Gridlock/releases/download/gsr-v0.1.0/Gridlock-GPU-Screen-Recorder.zip) |
 | 🟣 [Gridlock Fluxer](extras/io.mef.fluxer.sdPlugin#set-up) | **10** · Control voice and camera, change presence, send messages and check mentions | [Fluxer ZIP](https://github.com/BarsOfProgress/Gridlock/releases/download/fluxer-v0.1.0/Gridlock-Fluxer.zip) |
 
@@ -61,7 +65,7 @@ GPU Screen Recorder requires the Linux overlay UI with `gsr-ui-cli`. Fluxer voic
 
 ## Build on Linux
 
-Install [Rust](https://rustup.rs/), [Deno](https://deno.com/), the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/), and development packages for libudev and D-Bus. The x86-64 Linux Discord plugin build also needs Python 3, pkg-config and OpenSSL headers.
+Install [Rust](https://rustup.rs/), [Deno](https://deno.com/), the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/), and development packages for libudev and D-Bus.
 
 ```sh
 git clone https://github.com/BarsOfProgress/Gridlock.git
@@ -81,6 +85,6 @@ For hardware access, check the [Stream Deck udev rules](src-tauri/bundle/40-stre
 
 Gridlock builds on [OpenDeck at 010bee1](https://github.com/nekename/OpenDeck/tree/010bee1affb28e02ba5bdb961a1785fd680391f8). Thanks to Aman Khanna and the OpenDeck contributors for the device, profile and plugin infrastructure, and to the developers of [Tauri](https://tauri.app/), [rust-elgato-streamdeck](https://github.com/OpenActionAPI/rust-elgato-streamdeck) and [Phosphor Icons](https://phosphoricons.com/).
 
-Gridlock and its bundled starter plugin are free software under the [GNU General Public License, version 3 or any later version](LICENSE.md), without warranty. The original copyright and licence notices are retained. [Inter](static/fonts/inter/OFL.txt) is copyright © 2016 The Inter Project Authors and distributed under the SIL Open Font License 1.1.
+Gridlock and its optional plugins are free software under the [GNU General Public License, version 3 or any later version](LICENSE.md), without warranty. The original copyright and licence notices are retained. [Inter](static/fonts/inter/OFL.txt) is copyright © 2016 The Inter Project Authors and distributed under the SIL Open Font License 1.1.
 
 Gridlock is independently maintained and is unaffiliated with Elgato.

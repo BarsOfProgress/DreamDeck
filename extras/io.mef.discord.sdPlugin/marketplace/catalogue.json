@@ -2,7 +2,7 @@
   "io.mef.discord": {
     "name": "Gridlock Discord",
     "author": "mef",
-    "repository": "https://github.com/BarsOfProgress/Gridlock-Discord",
+    "repository": "https://github.com/BarsOfProgress/Gridlock/tree/main/extras/io.mef.discord.sdPlugin",
     "description": "Native Discord controls for Gridlock on Linux",
     "flags": { "ai_assisted": true }
   }

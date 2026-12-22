@@ -17,12 +17,11 @@ pub struct PluginInfo {
 	icon: String,
 	version: String,
 	has_settings_interface: bool,
-	builtin: bool,
 	registered: bool,
 }
 
 #[command]
-pub async fn list_plugins(app: AppHandle) -> Result<Vec<PluginInfo>, Error> {
+pub async fn list_plugins() -> Result<Vec<PluginInfo>, Error> {
 	let mut plugins = vec![];
 
 	let mut entries = match fs::read_dir(&config_dir().join("plugins")).await {
@@ -31,10 +30,6 @@ pub async fn list_plugins(app: AppHandle) -> Result<Vec<PluginInfo>, Error> {
 	};
 
 	let registered = crate::events::registered_plugins().await;
-	let builtins = match app.path().resolve("plugins", tauri::path::BaseDirectory::Resource).map(std::fs::read_dir) {
-		Ok(Ok(entries)) => entries.flatten().map(|x| x.file_name().to_str().unwrap().to_owned()).collect(),
-		_ => vec![],
-	};
 
 	while let Ok(Some(entry)) = entries.next_entry().await {
 		let path = match entry.metadata().await.unwrap().is_symlink() {
@@ -53,7 +48,6 @@ pub async fn list_plugins(app: AppHandle) -> Result<Vec<PluginInfo>, Error> {
 				icon: crate::shared::convert_icon(path.join(manifest.icon).to_str().unwrap().to_owned()),
 				version: manifest.version,
 				has_settings_interface: manifest.has_settings_interface.unwrap_or(false),
-				builtin: builtins.contains(&id),
 				registered: registered.contains(&id),
 				id,
 			});
