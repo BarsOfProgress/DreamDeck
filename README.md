@@ -14,9 +14,9 @@
 
 Gridlock is an independent fork of **[OpenDeck](https://github.com/nekename/OpenDeck)** by **Aman Khanna (nekename) and contributors**. Drag actions onto your deck, customise keys and switch profiles as you move between apps.
 
-[Gridlock Discord](#gridlock-discord) provides 17 actions for Discord and Discord Phoenix on x86-64 Linux.
+The optional [Gridlock Fluxer](#gridlock-fluxer) plugin adds ten actions for Fluxer Desktop. [Gridlock Discord](#gridlock-discord) provides 17 actions for Discord and Discord Phoenix on x86-64 Linux.
 
-> **Modification notice** — BarsOfProgress modified OpenDeck on 18–21 December 2026. Gridlock is distributed under the [GNU GPL version 3 or later](LICENSE.md).
+> **Modification notice** — BarsOfProgress modified OpenDeck on 18–22 December 2026. Gridlock is distributed under the [GNU GPL version 3 or later](LICENSE.md).
 
 <div align="center">
   <img src=".github/readme/gridlock/themes.png" width="620" alt="Gridlock theme picker with Dracula selected and previews of dark, OLED and light palettes">
@@ -47,6 +47,12 @@ Gridlock bundles one native Rust Discord plugin on x86-64 Linux. Use it with Dis
 [Set up Gridlock Discord and authorise your application](plugins/io.mef.discord.sdPlugin#install-and-authorize) · [Action coverage](plugins/io.mef.discord.sdPlugin#action-coverage)
 
 If you installed the old standalone Phoenix plugin, back up your profiles and replace its keys with Gridlock Discord actions before removing it. Gridlock drops keys whose plugin is missing.
+
+## Gridlock Fluxer
+
+Gridlock Fluxer is an **optional Linux plugin** with ten keypad actions. Control voice and camera shortcuts, check screen sharing, change presence, send preset messages and see voice participants and unread mentions.
+
+[Download the Fluxer plugin ZIP](https://github.com/BarsOfProgress/Gridlock/releases/download/fluxer-v0.1.0/Gridlock-Fluxer.zip) · [Setup and keybinds](extras/io.mef.fluxer.sdPlugin#set-up)
 
 ## Build on Linux
 

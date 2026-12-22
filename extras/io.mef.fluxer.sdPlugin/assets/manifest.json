@@ -1,0 +1,214 @@
+{
+  "Name": "Gridlock Fluxer",
+  "Category": "Gridlock Fluxer",
+  "Author": "mef",
+  "Description": "Voice, presence and messaging for Fluxer on Linux",
+  "Version": "0.1.0",
+  "Icon": "icons/plugin",
+  "CategoryIcon": "icons/plugin",
+  "OS": [
+    {
+      "Platform": "linux"
+    }
+  ],
+  "CodePathLin": "deck.py",
+  "Actions": [
+    {
+      "Name": "Toggle Mute",
+      "UUID": "io.mef.fluxer.mute",
+      "Tooltip": "Toggle Mute \u00b7 Fluxer",
+      "Icon": "icons/mute0",
+      "States": [
+        {
+          "Image": "icons/mute0"
+        },
+        {
+          "Image": "icons/mute1"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Toggle Deafen",
+      "UUID": "io.mef.fluxer.deaf",
+      "Tooltip": "Toggle Deafen \u00b7 Fluxer",
+      "Icon": "icons/deaf0",
+      "States": [
+        {
+          "Image": "icons/deaf0"
+        },
+        {
+          "Image": "icons/deaf1"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Push to Talk",
+      "UUID": "io.mef.fluxer.talk",
+      "Tooltip": "Push to Talk \u00b7 Fluxer",
+      "Icon": "icons/talk0",
+      "States": [
+        {
+          "Image": "icons/talk0"
+        },
+        {
+          "Image": "icons/talk1"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Toggle Camera",
+      "UUID": "io.mef.fluxer.video",
+      "Tooltip": "Toggle Camera \u00b7 Fluxer",
+      "Icon": "icons/video0",
+      "States": [
+        {
+          "Image": "icons/video0"
+        },
+        {
+          "Image": "icons/video1"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Disconnect",
+      "UUID": "io.mef.fluxer.disconnect",
+      "Tooltip": "Disconnect \u00b7 Fluxer",
+      "Icon": "icons/disconnect0",
+      "States": [
+        {
+          "Image": "icons/disconnect0"
+        },
+        {
+          "Image": "icons/disconnect1"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Live",
+      "UUID": "io.mef.fluxer.live",
+      "Tooltip": "Live \u00b7 Fluxer",
+      "Icon": "icons/live0",
+      "States": [
+        {
+          "Image": "icons/live0"
+        },
+        {
+          "Image": "icons/live1"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Status",
+      "UUID": "io.mef.fluxer.status",
+      "Tooltip": "Status \u00b7 Fluxer",
+      "Icon": "icons/status0",
+      "States": [
+        {
+          "Image": "icons/status0"
+        },
+        {
+          "Image": "icons/status1"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Quick Message",
+      "UUID": "io.mef.fluxer.message",
+      "Tooltip": "Quick Message \u00b7 Fluxer",
+      "Icon": "icons/message0",
+      "States": [
+        {
+          "Image": "icons/message0"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Voice Channel",
+      "UUID": "io.mef.fluxer.channel",
+      "Tooltip": "Voice Channel \u00b7 Fluxer",
+      "Icon": "icons/channel0",
+      "States": [
+        {
+          "Image": "icons/channel0"
+        },
+        {
+          "Image": "icons/channel1"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Mentions",
+      "UUID": "io.mef.fluxer.mentions",
+      "Tooltip": "Mentions \u00b7 Fluxer",
+      "Icon": "icons/mentions0",
+      "States": [
+        {
+          "Image": "icons/mentions0"
+        },
+        {
+          "Image": "icons/mentions1"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}
