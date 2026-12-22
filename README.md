@@ -9,12 +9,12 @@
     <img alt="Rust and Tauri" src="https://img.shields.io/badge/Rust-Tauri-fb923c?style=flat-square">
     <a href="LICENSE.md"><img alt="GPL version 3 or later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-34d399?style=flat-square"></a>
   </p>
-  <p><a href="#gridlock-discord">Gridlock Discord</a> · <a href="#whats-different">What's different</a> · <a href="#build-on-linux">Build on Linux</a> · <a href="#credits-and-licence">Credits and licence</a></p>
+  <p><a href="#optional-plugins">Optional plugins</a> · <a href="#gridlock-discord">Gridlock Discord</a> · <a href="#whats-different">What's different</a> · <a href="#build-on-linux">Build on Linux</a> · <a href="#credits-and-licence">Credits and licence</a></p>
 </div>
 
 Gridlock is an independent fork of **[OpenDeck](https://github.com/nekename/OpenDeck)** by **Aman Khanna (nekename) and contributors**. Drag actions onto your deck, customise keys and switch profiles as you move between apps.
 
-The optional [Gridlock Fluxer](#gridlock-fluxer) plugin adds ten actions for Fluxer Desktop. [Gridlock Discord](#gridlock-discord) provides 17 actions for Discord and Discord Phoenix on x86-64 Linux.
+Download [GPU Screen Recorder and Fluxer](#optional-plugins) separately for Linux. [Gridlock Discord](#gridlock-discord) provides 17 actions for Discord and Discord Phoenix on x86-64 Linux.
 
 > **Modification notice** — BarsOfProgress modified OpenDeck on 18–22 December 2026. Gridlock is distributed under the [GNU GPL version 3 or later](LICENSE.md).
 
@@ -48,11 +48,16 @@ Gridlock bundles one native Rust Discord plugin on x86-64 Linux. Use it with Dis
 
 If you installed the old standalone Phoenix plugin, back up your profiles and replace its keys with Gridlock Discord actions before removing it. Gridlock drops keys whose plugin is missing.
 
-## Gridlock Fluxer
+## Optional plugins
 
-Gridlock Fluxer is an **optional Linux plugin** with ten keypad actions. Control voice and camera shortcuts, check screen sharing, change presence, send preset messages and see voice participants and unread mentions.
+Download either ZIP and import it from **Plugins** in Gridlock. Both plugins are optional and can be installed independently.
 
-[Download the Fluxer plugin ZIP](https://github.com/BarsOfProgress/Gridlock/releases/download/fluxer-v0.1.0/Gridlock-Fluxer.zip) · [Setup and keybinds](extras/io.mef.fluxer.sdPlugin#set-up)
+| Plugin | Keypad actions | Download |
+| --- | --- | --- |
+| 🟢 [GPU Screen Recorder](extras/io.mef.gsr.sdPlugin#installation) | **11** · Record, pause, save replays, capture screenshots, stream and control recorder audio | [GPU Screen Recorder ZIP](https://github.com/BarsOfProgress/Gridlock/releases/download/gsr-v0.1.0/Gridlock-GPU-Screen-Recorder.zip) |
+| 🟣 [Gridlock Fluxer](extras/io.mef.fluxer.sdPlugin#set-up) | **10** · Control voice and camera, change presence, send messages and check mentions | [Fluxer ZIP](https://github.com/BarsOfProgress/Gridlock/releases/download/fluxer-v0.1.0/Gridlock-Fluxer.zip) |
+
+GPU Screen Recorder requires the Linux overlay UI with `gsr-ui-cli`. Fluxer voice controls use matching global keybinds in Fluxer Desktop. Select a plugin name above for dependencies and setup.
 
 ## Build on Linux
 

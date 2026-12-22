@@ -6,7 +6,7 @@ Optional Linux plugin for the GPU Screen Recorder overlay UI. Inspired by [BarRa
 
 Install GPU Screen Recorder UI with `gsr-ui-cli` (tested against UI 2.0.0), system Python 3 and websocket-client. Use the native Linux packages. The optional microphone actions require PulseAudio or PipeWire's PulseAudio compatibility layer and `pactl`.
 
-Import the ZIP in Gridlock's Plugins window. Open **GPU Screen Recorder** in the action library and drag an action to a key. Select the key to change its behaviour. The plugin uses the running UI's own audio, output and stream settings. It does not read your stream key or change recorder configuration.
+[Download the standalone ZIP](https://github.com/BarsOfProgress/Gridlock/releases/download/gsr-v0.1.0/Gridlock-GPU-Screen-Recorder.zip) and import it in Gridlock's Plugins window. Open **GPU Screen Recorder** in the action library and drag an action to a key. Select the key to change its behaviour. The plugin uses the running UI's own audio, output and stream settings. It does not read your stream key or change recorder configuration.
 
 | Key | Options and feedback |
 | --- | --- |
