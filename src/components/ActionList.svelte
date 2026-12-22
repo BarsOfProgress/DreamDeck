@@ -17,7 +17,8 @@
 	import { actionPreview } from "$lib/dragPreview";
 	import { getWebserverUrl } from "$lib/ports";
 	import { copiedItem } from "$lib/propertyInspector";
-	import { localisations } from "$lib/settings";
+	import { libraryOrder, moveGroup } from "$lib/libraryOrder";
+	import { localisations, settings } from "$lib/settings";
 	import { PRODUCT_NAME } from "$lib/singletons";
 
 	import { invoke } from "@tauri-apps/api/core";
@@ -45,13 +46,67 @@
 	}
 	reload();
 
+	$: order = libraryOrder(Object.keys(categories), $settings?.plugin_order ?? [], PRODUCT_NAME);
+	let dragging: string | null = null;
+	let marker: { name: string; after: boolean } | null = null;
+
+	function move(source: string, target: string, after: boolean) {
+		const next = moveGroup(order, source, target, after);
+		if ($settings && next.some((name, i) => name !== order[i])) $settings.plugin_order = next;
+	}
+
+	function startDrag(event: DragEvent, name: string) {
+		if (!event.dataTransfer) return;
+		dragging = name;
+		event.dataTransfer.effectAllowed = "move";
+		event.dataTransfer.setData("application/x-gridlock-group", name);
+		actionPreview(event);
+	}
+
+	function endDrag() {
+		dragging = null;
+		marker = null;
+	}
+
+	function position(event: DragEvent) {
+		if (dragging === null || !event.dataTransfer) return;
+		event.preventDefault();
+		event.dataTransfer.dropEffect = "move";
+		const bounds = library.getBoundingClientRect();
+		if (event.clientY < bounds.top + 24) library.scrollTop -= 14;
+		if (event.clientY > bounds.bottom - 24) library.scrollTop += 14;
+		const groups = library.querySelectorAll("details");
+		for (const [index, group] of groups.entries()) {
+			const rect = group.getBoundingClientRect();
+			if (event.clientY <= rect.bottom || index === groups.length - 1) {
+				marker = { name: filteredCategories[index][0], after: event.clientY >= rect.top + rect.height / 2 };
+				break;
+			}
+		}
+	}
+
+	function drop(event: DragEvent) {
+		if (dragging === null) return;
+		event.preventDefault();
+		if (marker) move(dragging, marker.name, marker.after);
+		endDrag();
+	}
+
+	function moveByKeyboard(event: KeyboardEvent, index: number) {
+		if (!event.altKey || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+		event.preventDefault();
+		const down = event.key === "ArrowDown";
+		const neighbor = filteredCategories[index + (down ? 1 : -1)];
+		if (neighbor) move(filteredCategories[index][0], neighbor[0], down);
+	}
+
 	let query: string = "";
 	let filteredCategories: [string, { icon?: string; actions: Action[] }][] = [];
 	$: {
 		let lowerCaseQuery = query.toLowerCase().trim();
-		filteredCategories = Object.entries(categories)
-			.sort((a, b) => (a[0] == PRODUCT_NAME ? -1 : b[0] == PRODUCT_NAME ? 1 : a[0].localeCompare(b[0])))
-			.map(([categoryName, { icon, actions }]): [string, { icon?: string; actions: Action[] }] => {
+		filteredCategories = order
+			.map((categoryName): [string, { icon?: string; actions: Action[] }] => {
+				let { icon, actions } = categories[categoryName];
 				if (!categoryName.toLowerCase().includes(lowerCaseQuery)) {
 					actions = actions.filter((action) => ($localisations?.[action.plugin]?.[action.uuid]?.Name ?? action.name).toLowerCase().includes(lowerCaseQuery));
 				}
@@ -121,18 +176,35 @@
 	</div>
 
 	<span id="action-list-hint" class="sr-only">{$t("action_list.hint")}</span>
-	<div bind:this={library} class="grow overflow-auto select-none">
-		{#each filteredCategories as [name, { icon, actions }] (name)}
+	<div
+		bind:this={library}
+		class="grow overflow-auto select-none"
+		role="group"
+		on:dragover={position}
+		on:drop={drop}
+		on:dragleave={(event) => {
+			if (!(event.relatedTarget instanceof Node && library.contains(event.relatedTarget))) marker = null;
+		}}
+	>
+		{#each filteredCategories as [name, { icon, actions }], index (name)}
 			{@const owner = actions[0].plugin}
 			{@const plugin = categories[name].actions.every((action) => action.plugin === owner) && plugins.find((entry) => entry.id === owner)}
 			{@const artwork = plugin?.icon || icon}
-			<details open={query.trim().length > 0}>
-				<summary class="cursor-pointer">
+			<details open={query.trim().length > 0} class:before={marker?.name === name && !marker.after} class:after={marker?.name === name && marker.after}>
+				<summary
+					draggable="true"
+					class:dragging={dragging === name}
+					title={$t("action_list.reorder")}
+					on:dragstart={(event) => startDrag(event, name)}
+					on:dragend={endDrag}
+					on:keydown={(event) => moveByKeyboard(event, index)}
+				>
 					<span class="arrow"><CaretDown size="13" weight="bold" /></span>
 					{#if artwork}
 						<img
 							src={artwork.startsWith("opendeck/") ? artwork.replace("opendeck", "") : getWebserverUrl(artwork)}
 							alt=""
+							draggable="false"
 							class="object-contain size-6 rounded-sm"
 						/>
 					{:else}
@@ -206,6 +278,32 @@
 		color: var(--deck-text);
 		font-weight: bold;
 		list-style: none;
+	}
+	details {
+		position: relative;
+	}
+	details.before::before,
+	details.after::after {
+		content: "";
+		position: absolute;
+		z-index: 1;
+		inset-inline: 4px;
+		height: 3px;
+		border-radius: 2px;
+		background: var(--deck-accent);
+		pointer-events: none;
+	}
+	details.before::before {
+		top: 0;
+	}
+	details.after::after {
+		bottom: 0;
+	}
+	summary {
+		cursor: grab;
+	}
+	summary.dragging {
+		opacity: 0.6;
 	}
 	summary::-webkit-details-marker {
 		display: none;

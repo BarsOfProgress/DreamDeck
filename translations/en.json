@@ -1,4 +1,5 @@
 {
+	"action_list.reorder": "Drag to reorder or use Alt + ↑ / ↓",
 	"action_list.hint": "Use arrow keys to navigate between actions within a category.",
 	"action_list.toggle": "Collapse or expand all categories",
 	"action_list.search_placeholder": "Search actions",
