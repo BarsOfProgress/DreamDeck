@@ -28,7 +28,7 @@ Gridlock installs **without plugins**. Choose the [Starter Pack, Discord and Dis
 | | Gridlock changes |
 |---|---|
 | 🟣 Workspace | The device grid scales with the window. Drag the divider to give the property inspector more room. |
-| 🔵 Action library | Plugin groups start collapsed. Colour icons help identify plugins, and search reveals matching actions. |
+| 🔵 Action library | Drag plugin headers to reorder groups, or focus a header and press Alt + ↑ or ↓. Gridlock remembers the order. Plugin groups start collapsed. Colour icons help identify plugins, and search reveals matching actions. |
 | 🟠 Key editing | Framed keys, smaller drag previews and a centred editor keep artwork and text controls together. |
 | 🟢 Appearance | Choose from 25 dark and 25 light themes, including OLED. The desktop uses Inter, a custom Linux title bar and a monochrome tray icon. |
 | 🟡 Startup | Launch with the `gridlock` executable. Start at login and Start minimized are separate preferences. |

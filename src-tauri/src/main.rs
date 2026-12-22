@@ -269,14 +269,14 @@ If you have already donated, thank you so much for your support!"#,
 
 			async fn update() -> Result<(), anyhow::Error> {
 				let res = reqwest::Client::new()
-					.get("https://api.github.com/repos/nekename/OpenDeck/releases/latest")
+					.get("https://api.github.com/repos/BarsOfProgress/Gridlock/releases/latest")
 					.header("Accept", "application/vnd.github+json")
 					.header("User-Agent", PRODUCT_NAME)
 					.send()
 					.await?
 					.json::<serde_json::Value>()
 					.await?;
-				let tag_name = res.get("tag_name").unwrap().as_str().unwrap();
+				let Some(tag_name) = res["tag_name"].as_str().filter(|tag| tag.starts_with('v')) else { return Ok(()) };
 				if semver::Version::parse(built_info::PKG_VERSION)?.cmp(&semver::Version::parse(&tag_name[1..])?) == Ordering::Less {
 					let app = APP_HANDLE.get().unwrap();
 					app.dialog()

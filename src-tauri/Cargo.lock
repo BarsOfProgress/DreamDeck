@@ -2170,7 +2170,7 @@ dependencies = [
 
 [[package]]
 name = "gridlock"
-version = "2.14.3"
+version = "2.14.4"
 dependencies = [
  "active-win-pos-rs",
  "anyhow",

@@ -1,0 +1,41 @@
+name: Gridlock AppImage
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      NO_STRIP: "true"
+      CARGO_PROFILE_RELEASE_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libudev-dev libdbus-1-dev libssl-dev libxdo-dev libfontconfig1-dev patchelf xdg-utils libfuse2
+      - name: Check frontend and build AppImage
+        run: |
+          deno install --frozen
+          deno task check
+          deno test design/validation/library-order.test.ts
+          deno task tauri build --ci --bundles appimage -- --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gridlock-Linux-x86_64
+          path: src-tauri/target/release/bundle/appimage/*.AppImage
+          if-no-files-found: error
+          compression-level: 0
