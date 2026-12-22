@@ -1,0 +1,222 @@
+{
+  "Name": "GPU Screen Recorder",
+  "Category": "GPU Screen Recorder",
+  "Author": "mef",
+  "Description": "Control GPU Screen Recorder UI from Gridlock on Linux",
+  "Version": "0.1.0",
+  "OS": [
+    {
+      "Platform": "linux"
+    }
+  ],
+  "Icon": "icons/plugin",
+  "CategoryIcon": "icons/plugin",
+  "CodePathLin": "deck.py",
+  "Actions": [
+    {
+      "Name": "Record",
+      "UUID": "io.mef.gsr.record",
+      "Tooltip": "Record \u00b7 GPU Screen Recorder",
+      "Icon": "icons/record0",
+      "States": [
+        {
+          "Image": "icons/record0"
+        },
+        {
+          "Image": "icons/record1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Pause / Resume",
+      "UUID": "io.mef.gsr.pause",
+      "Tooltip": "Pause / Resume \u00b7 GPU Screen Recorder",
+      "Icon": "icons/pause0",
+      "States": [
+        {
+          "Image": "icons/pause0"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Instant Replay",
+      "UUID": "io.mef.gsr.replay",
+      "Tooltip": "Instant Replay \u00b7 GPU Screen Recorder",
+      "Icon": "icons/replay0",
+      "States": [
+        {
+          "Image": "icons/replay0"
+        },
+        {
+          "Image": "icons/replay1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Save Replay",
+      "UUID": "io.mef.gsr.save",
+      "Tooltip": "Save Replay \u00b7 GPU Screen Recorder",
+      "Icon": "icons/save0",
+      "States": [
+        {
+          "Image": "icons/save0"
+        },
+        {
+          "Image": "icons/save1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Screenshot",
+      "UUID": "io.mef.gsr.shot",
+      "Tooltip": "Screenshot \u00b7 GPU Screen Recorder",
+      "Icon": "icons/shot0",
+      "States": [
+        {
+          "Image": "icons/shot0"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Stream",
+      "UUID": "io.mef.gsr.stream",
+      "Tooltip": "Stream \u00b7 GPU Screen Recorder",
+      "Icon": "icons/stream0",
+      "States": [
+        {
+          "Image": "icons/stream0"
+        },
+        {
+          "Image": "icons/stream1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Recorder Mic",
+      "UUID": "io.mef.gsr.mic",
+      "Tooltip": "Recorder Mic \u00b7 GPU Screen Recorder",
+      "Icon": "icons/mic0",
+      "States": [
+        {
+          "Image": "icons/mic0"
+        },
+        {
+          "Image": "icons/mic1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Push to Talk",
+      "UUID": "io.mef.gsr.talk",
+      "Tooltip": "Push to Talk \u00b7 GPU Screen Recorder",
+      "Icon": "icons/talk0",
+      "States": [
+        {
+          "Image": "icons/talk0"
+        },
+        {
+          "Image": "icons/talk1"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Recorder Overlay",
+      "UUID": "io.mef.gsr.overlay",
+      "Tooltip": "Recorder Overlay \u00b7 GPU Screen Recorder",
+      "Icon": "icons/overlay0",
+      "States": [
+        {
+          "Image": "icons/overlay0"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Open Capture Folder",
+      "UUID": "io.mef.gsr.folder",
+      "Tooltip": "Open Capture Folder \u00b7 GPU Screen Recorder",
+      "Icon": "icons/folder0",
+      "States": [
+        {
+          "Image": "icons/folder0"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Reload Settings",
+      "UUID": "io.mef.gsr.reload",
+      "Tooltip": "Reload Settings \u00b7 GPU Screen Recorder",
+      "Icon": "icons/reload0",
+      "States": [
+        {
+          "Image": "icons/reload0"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}
